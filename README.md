@@ -1,37 +1,96 @@
-# OrangeBuddy
+<!-- readme-gen:start:intro -->
+<div align="center">
+  <img src="extension/icon-128.png" width="86" alt="OrangeBuddy mascot">
+  <h1>OrangeBuddy</h1>
+  <p>Track a study session on AfterBoards, save the questions you missed and come back to them tomorrow.</p>
+  <p><strong>v9.4.0</strong> &nbsp; · &nbsp; Manifest V3 &nbsp; · &nbsp; Local storage &nbsp; · &nbsp; Independent extension</p>
+  <p><a href="#install">Install</a> &nbsp; / &nbsp; <a href="docs/GUIDE.md">Feature guide</a> &nbsp; / &nbsp; <a href="docs/VISUALS.md">Visual changes</a> &nbsp; / &nbsp; <a href="CHANGELOG.md">History</a> &nbsp; / &nbsp; <a href="PRIVACY.md">Privacy</a></p>
+</div>
 
-<img src="extension/icon-128.png" width="84" alt="Smiling orange with a green leaf">
+[![OrangeBuddy notebook showing filters, session history and a saved algebra mistake](docs/images/notebook.png)](docs/GUIDE.md)
 
-OrangeBuddy is an independent study companion for AfterBoards. It keeps a question notebook, records study time and adds optional colour adjustments to the site's native dark theme.
+*Chromium preview with sample questions. [See all 18 screenshots and examples](docs/GUIDE.md).*
+<!-- readme-gen:end:intro -->
 
-## Install locally
+## Install
 
-1. Download the repository and extract it, or clone it with Git.
-2. Open chrome://extensions, vivaldi://extensions or edge://extensions. Enable Developer mode and choose **Load unpacked**.
-3. Select the **extension** folder containing manifest.json. Pin OrangeBuddy and refresh AfterBoards. Allow access to AfterBoards and its VdoCipher player for playback tracking.
-4. If updating an unpacked install, keep its original folder path and replace the contents there. Reload the extension and refresh the site outside active exams. Changing paths or installing a store copy can give you separate storage. Export your notebook first.
+With access to this private repository, download **Code → Download ZIP** and extract it, or clone it with Git.
 
-## Everyday use
+```sh
+git clone https://github.com/AgEnt-F0X/OrangeBuddy.git
+```
 
-- The toolbar popup controls extension power, site theme override and Buddy visibility. Pick the orange alone, time on hover, or the persistent timer. Settings opens the full notebook with configuration expanded.
-- Start a named session from the popup on AfterBoards or from Buddy. Its timer and completed count start at zero. Stop it manually or close the tab. The daily totals continue independently.
-- Open **Settings → Study sessions** above the question list. Choose a timestamped session to see study time, idle time, Quants, VA and its completed questions. Selecting another session clears unrelated filters. Choose All sessions or Reset to return. The most recent 100 starts are kept locally, including running sessions. Closing a browser preserves the last written sample. No sessions can be reconstructed from older daily totals.
-- A session counts distinct newly credited graded questions for today in that tab. Earlier credits, imported items, ungraded drafts and notebook retries do not count. A deleted question can leave a count without a card. Subject time can overlap activity time. The idle threshold is two minutes, with active video handling.
-- Use Save question to check a captured draft. Supported page layouts can also auto-save. Review tests to attach grades. Capture depends on visible site markup, and some math, images and passages may be incomplete. Pin a topic and level to practise saved questions. Official test progression stays on AfterBoards.
-- Export and import move notebook data. Session history, timers and browser preferences are separate. Keep exports private.
+1. Open `chrome://extensions`, `vivaldi://extensions` or `edge://extensions`.
+2. Turn on **Developer mode**, select **Load unpacked** and choose the [extension](extension) folder containing `manifest.json`.
+3. Pin OrangeBuddy, refresh AfterBoards and open a study page. Allow AfterBoards and its VdoCipher player for video tracking.
 
-## Source and verification
+> [!IMPORTANT]
+> Updating an existing copy? Export your notebook first. Keep the original unpacked folder path, replace its contents and click **Reload**. Refresh AfterBoards outside any active test. A different installation can use separate storage.
 
-The extension has no runtime dependencies. Use Python 3.12 to run python build.py from this directory. It creates verified ZIP files under dist. Chromium uses the source unchanged. Firefox and Safari builds switch to event pages and promise APIs. Compare the extracted Firefox ZIP file contents against the rebuilt package. ZIP timestamps can differ.
+## A study session in three steps
 
-For local tests use Node 22 or newer. Run npm ci, npx playwright install chromium, then npm test. CHROME_BIN can point to an existing extension-capable Chromium executable. Run npm run icons to regenerate the PNGs from icon.svg. Browser tests use synthetic pages in a disposable profile.
+| Start | Study | Return |
+| --- | --- | --- |
+| Click the orange and name a session. Your daily timer keeps running independently. | Check a question, open a supported review or choose **Save question**. | Open **Settings → Study sessions**, choose your session and select **Wrong** to retry mistakes. |
 
-| Files | Responsibility |
+![Selected session with elapsed study time, idle time, question count and subjects](docs/images/session.png)
+
+## What you can do
+
+- **[Measure time](docs/GUIDE.md#study-time)** across Quants, verbal ability, practice, reading and video. See idle time separately.
+- **[Browse the last 100 sessions](docs/GUIDE.md#sessions)** and drill into completed questions by source and Topic Test level.
+- **[Build a notebook](docs/GUIDE.md#capture)** from supported Topic Tests, mocks, sectionals, video exercises and Daily RC reviews. Edit answers and add your own notes.
+- **[Review on a schedule](docs/GUIDE.md#review)** with hidden answers, a due list, mistake retries and pinned topic sets.
+- **[Control the interface](docs/VISUALS.md)** with a compact timer, hover mode, native theme controls and clearer answer feedback.
+- **[Move a notebook](docs/GUIDE.md#backups)** with a JSON export and a duplicate check before import.
+
+## Where the data goes
+
+```mermaid
+flowchart LR
+    A[AfterBoards tab] -->|Study activity and questions| B[Extension worker]
+    C[Embedded player] -->|Playback state| A
+    B --> D[Browser storage]
+    D --> E[Notebook and session history]
+    E -->|Manual export| F[Local JSON file]
+```
+
+No OrangeBuddy account or developer server is required. Browser profiles keep separate records. A shared profile shares the notebook. [Read the privacy details](PRIVACY.md).
+
+## Browser support
+
+| Target | Current distribution |
 | --- | --- |
-| extension/worker.js | Serializes updates, keeps daily totals and tab clocks, links graded question IDs to local session records |
-| tracker.js, stats.js, player.js | Classify study activity, remove overlapping time and detect playback |
-| notebook.js, capture.js | Normalize questions, detect results and deduplicate |
-| buddy.js, review.* | In-page controls, popup, notebook, settings and session filters |
-| theme.js, theme.css | Native theme preferences, category colors and answer feedback |
+| Chrome, Vivaldi, Edge and other compatible Chromium browsers | Unpacked extension. Browser tests run in Chromium. |
+| Firefox | Generated package for testing. Permanent installation in standard Firefox needs signing. |
+| Safari | Web extension source for packaging. Apple device testing remains outstanding. |
 
-See [privacy](PRIVACY.md), [store submission](STORES.md) and [Gemini Neon review prompt](GEMINI-NEON.md). This project is independent of AfterBoards. Store builds require separate submission and review.
+No store listing or endorsement by AfterBoards is claimed. [Publishing guide](STORES.md).
+
+<details>
+<summary><strong>Build, test and inspect the code</strong></summary>
+
+Use Python 3.12 for packaging and Node.js 22 or newer for tests. Run these commands from the repository root.
+
+```sh
+python build.py
+npm ci
+npx playwright install chromium
+npm test
+```
+
+The build verifies ZIP contents in `dist/`. Chromium uses the source unchanged. Firefox and Safari use event pages and promise APIs. Compare extracted files when verifying the Firefox review package because ZIP timestamps can differ.
+
+Tests use synthetic pages in a disposable profile. Set `CHROME_BIN` to use an existing extension-capable Chromium executable. Run `npm run icons` to regenerate the PNGs from [icon.svg](icon.svg).
+
+| Source | Responsibility |
+| --- | --- |
+| [Worker](extension/worker.js) | Orders writes, records daily totals and links sessions to questions |
+| [Tracker](extension/tracker.js), [statistics](extension/stats.js), [player](extension/player.js) | Activity classification, overlap handling and playback signals |
+| [Capture](extension/capture.js), [notebook](extension/notebook.js) | Question extraction, matching, credit and review scheduling |
+| [Buddy](extension/buddy.js), [notebook UI](extension/review.js) | In-page controls, popup, settings and question filters |
+| [Theme logic](extension/theme.js), [styles](extension/theme.css) | Native theme choices and targeted visual changes |
+
+[Contribution checklist](CONTRIBUTING.md) · [Independent audit prompt](GEMINI-NEON.md) · [Documentation report](docs/REPOSITORY.md)
+
+</details>
