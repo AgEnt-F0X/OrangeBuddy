@@ -2,7 +2,7 @@
 
 # From a study session to a review
 
-These screenshots show OrangeBuddy 9.4.0 running in a disposable Chromium profile. The sample notebook has five saved questions. Four count toward today because one was skipped. This is a useful distinction when your notebook total and daily count differ.
+These screenshots show OrangeBuddy V1 running in a disposable Chromium profile. The sample notebook has five saved questions. Four count toward today because one was skipped. This is a useful distinction when your notebook total and daily count differ.
 
 [Controls](#controls) · [Time](#study-time) · [Sessions](#sessions) · [Counts](#counts) · [Capture](#capture) · [Review](#review) · [Backups](#backups)
 

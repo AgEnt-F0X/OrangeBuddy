@@ -111,7 +111,7 @@ async function updateBadge() {
     const {abPower:paletteEnabled} = await chrome.storage.local.get({abPower:true});
     await Promise.allSettled([['setBadgeBackgroundColor',{color:paletteEnabled?'#37373c':'#555963'}],
     ['setBadgeText',{text:paletteEnabled?'':'OFF'}],
-    ['setTitle',{title:'OrangeBuddy 9.4.0 — extension ' + (paletteEnabled?'on':'off')}]
+    ['setTitle',{title:'OrangeBuddy V1 — extension ' + (paletteEnabled?'on':'off')}]
   ].map(async ([method,args])=>chrome.action[method]?.(args)));
   }catch{ /* Badge availability must not block capture or tracking. */ }
 }

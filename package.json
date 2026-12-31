@@ -1,6 +1,6 @@
 {
   "name": "orangebuddy",
-  "version": "9.4.0",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "test": "node --test tests/model.test.cjs && node tests/browser.cjs",

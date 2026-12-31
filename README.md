@@ -3,8 +3,8 @@
   <img src="extension/icon-128.png" width="86" alt="OrangeBuddy mascot">
   <h1>OrangeBuddy</h1>
   <p>Track a study session on AfterBoards, save the questions you missed and come back to them tomorrow.</p>
-  <p><strong>v9.4.0</strong> &nbsp; · &nbsp; Manifest V3 &nbsp; · &nbsp; Local storage &nbsp; · &nbsp; Independent extension</p>
-  <p><a href="#install">Install</a> &nbsp; / &nbsp; <a href="docs/GUIDE.md">Feature guide</a> &nbsp; / &nbsp; <a href="docs/VISUALS.md">Visual changes</a> &nbsp; / &nbsp; <a href="CHANGELOG.md">History</a> &nbsp; / &nbsp; <a href="PRIVACY.md">Privacy</a></p>
+  <p><strong>V1</strong> &nbsp; · &nbsp; Manifest V3 &nbsp; · &nbsp; Local storage &nbsp; · &nbsp; Independent extension</p>
+  <p><a href="#install">Install</a> &nbsp; / &nbsp; <a href="docs/GUIDE.md">Feature guide</a> &nbsp; / &nbsp; <a href="docs/VISUALS.md">Visual changes</a> &nbsp; / &nbsp; <a href="CHANGELOG.md">Release notes</a> &nbsp; / &nbsp; <a href="PRIVACY.md">Privacy</a></p>
 </div>
 
 [![OrangeBuddy notebook showing filters, session history and a saved algebra mistake](docs/images/notebook.png)](docs/GUIDE.md)

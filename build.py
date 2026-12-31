@@ -33,7 +33,7 @@ for target in ['Chromium','Firefox','Safari']:
                 replace(file,"'use strict';","")
                 bundle[file]=b"'use strict';\n"+bundle[file]
             bundle[file]=b"(()=>{\n"+bundle[file]+b"\n})();\n"
-    folder=out/('OrangeBuddy-'+target)
+    folder=out/('OrangeBuddy-V1-'+target)
     if target!='Chromium':
         folder.mkdir(exist_ok=True)
         assert not {p.name for p in folder.iterdir()}-set(bundle)
@@ -60,4 +60,4 @@ def package(name, entries):
 source={'extension/'+k:v for k,v in files.items()}
 for name in ['build.py','README.md','icon.svg']:
     source[name]=(root/name).read_bytes()
-package('OrangeBuddy-Review-Source.zip',source)
+package('OrangeBuddy-V1-Review-Source.zip',source)

@@ -2,7 +2,7 @@
 
 # What changed on GitHub
 
-This documentation update follows the original 9.4.0 import. It keeps the runtime, browser permissions, storage behavior and version unchanged. The repository remains private. No personal profile files, profile settings, account bio or public repositories were changed.
+This documentation update follows the original development import. It keeps the runtime, browser permissions, storage behavior and version unchanged. The repository remains private. No personal profile files, profile settings, account bio or public repositories were changed.
 
 ## File inventory
 
@@ -26,7 +26,7 @@ The starting repository contained 34 tracked files. This update adds 28 files an
 | --- | --- |
 | Chromium extension views with sample data | [Notebook](images/notebook.png), [session filter](images/session.png), [daily counts](images/today.png), [popup](images/popup.png), [settings](images/settings.png), [compact timer](images/dock.png), [expanded Buddy](images/buddy.png), [editor](images/editor.png), [retry](images/retry.png), [revealed solution](images/solution.png) |
 | Component examples rendered with the installed extension on isolated test pages | [Palette](images/palette.png), [older controls](images/legacy.png), [number tile](images/tile.png), [radio feedback](images/grades.png), [RC categories](images/subjects.png), [leaderboard](images/leaderboard.png), [player before](images/player-before.png), [player after](images/player.png) |
-| Earlier Chrome captures of one placed word | [Light](images/v8-light.png) and [dark](images/v8-dark.png) from the 8.x layout comparison |
+| Earlier Chrome captures of one placed word | [Light](images/early-light.png) and [dark](images/early-dark.png) from the early layout comparison |
 
 ## Repository settings and checks
 

@@ -1,4 +1,4 @@
-# OrangeBuddy audit prompt
+# OrangeBuddy V1 audit prompt
 
 Review this repository as an independent senior browser-extension engineer. Start with README.md, PRIVACY.md, extension/manifest.json, build.py and tests. Work on an isolated copy. Do not publish, install into a personal profile, use credentials, upload data, call live AfterBoards services or change my repository.
 

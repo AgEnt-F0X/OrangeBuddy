@@ -1,4 +1,4 @@
-# Working on OrangeBuddy
+# Working on OrangeBuddy V1
 
 Start with the [build and test commands](README.md#browser-support). Work on a branch and use a disposable browser profile with invented questions. Keep personal profiles, screenshots of private exams, notebook exports, credentials and generated ZIPs out of Git.
 

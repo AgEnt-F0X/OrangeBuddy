@@ -1,4 +1,4 @@
-[OrangeBuddy](../README.md) / Visual changes &nbsp; · &nbsp; [Feature guide](GUIDE.md) &nbsp; · &nbsp; [History](../CHANGELOG.md)
+[OrangeBuddy V1](../README.md) / Visual changes &nbsp; · &nbsp; [Feature guide](GUIDE.md) &nbsp; · &nbsp; [History](../CHANGELOG.md)
 
 # What changed on screen
 

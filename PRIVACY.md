@@ -1,4 +1,4 @@
-# OrangeBuddy privacy
+# OrangeBuddy V1 privacy
 
 OrangeBuddy runs on AfterBoards pages and the embedded VdoCipher player. It uses page text and paths to recognize questions, solutions, topics and grades. Focus, activity timestamps and playback state help estimate study and idle time. It does not record video, collect passwords or send your notebook or usage statistics to a developer server. The websites you visit continue to operate under their own privacy policies.
 
