@@ -1,0 +1,7 @@
+# OrangeBuddy audit prompt
+
+Review this repository as an independent senior browser-extension engineer. Start with README.md, PRIVACY.md, extension/manifest.json, build.py and tests. Work on an isolated copy. Do not publish, install into a personal profile, use credentials, upload data, call live AfterBoards services or change my repository.
+
+Run the documented builds and tests if available. Record the environment, versions, commands, failures and skipped checks. Use synthetic fixtures and disposable profiles. Trace browser messages, storage, permission boundaries and DOM updates. Look for reproducible bugs in session start/stop, repeated names, concurrent tabs, browser and worker restarts, midnight rollover, idle video, lost or duplicate credits, the 100-session cap, quota exhaustion, deletes, import/export and untrusted content. Check question capture and answer accuracy across mocks, sectionals, RC, topic reviews, video and vocabulary. Check dark and light layout parity, accessibility, popup and notebook behavior, slow pages, Firefox and Safari build transforms and store readiness.
+
+Return a prioritized list of confirmed issues with severity, file and line references, evidence, minimal reproduction, expected and actual behavior, user impact, smallest recommended fix and regression test. Separate hypotheses and device-only checks from verified failures. Include privacy and documentation discrepancies. Finish with the five most valuable fixes. Do not invent bugs or claim tests you could not run. Report first and wait before implementing changes.

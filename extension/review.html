@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#19191b">
+<meta name="description" content="Local OrangeBuddy question notebook for saving, reviewing, and scheduling practice retries.">
+<title>Question notebook · OrangeBuddy</title><link rel="stylesheet" href="review.css">
+<script defer src="stats.js"></script><script defer src="notebook.js"></script><script defer src="review.js"></script></head>
+<body><header><div class="frame flex"><svg viewBox="0 0 68 68" width="48" height="48" aria-hidden="true">
+
+    <path fill="#713c18" d="M31 21Q31 10 27 6L31 5Q36 11 35 21Z"/>
+    <path fill="#83cc60" d="M33 15Q36 0 55 5Q49 19 33 15Z"/>
+    <path fill="#469448" d="M33 15Q45 9 55 5Q49 19 33 15Z"/>
+    <path fill="#ff9829" d="M7 39C6 22 20 12 33 16C49 11 62 24 61 40C60 55 49 64 34 64C19 64 8 55 7 39Z"/>
+    <path fill="#f0751e" d="M8 44C21 63 53 60 61 36C62 53 50 64 34 64C20 64 11 56 8 44Z"/><path d="M16 31Q17 26 23 24" stroke="#ffe094" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <g fill="#ec622b"><ellipse cx="19" cy="45" rx="5" ry="3"/><ellipse cx="49" cy="45" rx="5" ry="3"/></g>
+    <g fill="#402111"><ellipse cx="24" cy="39" rx="2.7" ry="3.9"/><ellipse cx="44" cy="39" rx="2.7" ry="3.9"/></g>
+    <path d="M29 44Q34 51 39 44" fill="none" stroke="#402111" stroke-linecap="round" stroke-width="2.5"/>
+  </svg><strong>Orange<span>Buddy</span></strong>
+<button id="daily" class="push tally" title="Distinct graded questions attributed to today"><b id="today">0</b> completed today</button><button id="settings">Settings</button>
+<button class="primary" id="add" aria-label="Add question">＋ Add question</button></div></header>
+<div class="frame layout">
+<aside>
+<h2>Notebook</h2>
+<nav aria-label="Question filters">
+<button data-filter="all" aria-label="All questions"><i>▤</i>All questions<b></b></button>
+<button data-filter="wrong" aria-label="Wrong"><i>×</i>Wrong<b></b></button>
+<button data-filter="due" aria-label="Due for review"><i>↻</i>Due for review<b></b></button>
+<button data-filter="skipped" aria-label="Skipped"><i>↷</i>Skipped<b></b></button>
+</nav>
+<hr>
+<h2>Practice set</h2>
+<select id="topic" aria-label="Filter by topic"><option value="">All topics</option></select>
+<div class="levels" role="group" aria-label="Level"><button data-level="0">All</button><button data-level="1">1</button><button data-level="2">2</button><button data-level="3">3</button><button data-level="4">4</button><button data-level="5">5</button></div>
+<button id="pin" class="full">Pin topic &amp; level</button>
+<button id="practiceLevel" class="full primary" hidden>Practice this level</button>
+<p id="pinHelp">Choose a topic and level to reopen this set next time.</p>
+<hr>
+<h2>Backups</h2><input id="file" type="file" accept=".json,application/json" hidden>
+<button id="import" class="full">Import notebook</button>
+<button id="export" class="full" title="Download all questions, answers, notes, schedules and pinned set as JSON">Export notebook</button>
+</aside>
+<main>
+<div id="todayView" hidden><div class="flex"><h1>Today</h1><button id="back" class="push">Notebook</button></div>
+<div id="quick" hidden>
+  <label class="quickRow"><span>Extension</span><input type="checkbox" id="power" role="switch"></label>
+  <label class="quickRow"><span>Dark mode</span><select id="themeChoice" aria-label="Dark mode"><option value="site">Use site setting</option><option value="dark">On</option><option value="light">Off</option></select></label>
+  <label class="quickRow"><span>OrangeBuddy</span><input type="checkbox" role="switch" id="visibleBuddy"></label>
+  <label class="quickRow" id="displayRow"><span>Show</span><select id="dockMode" aria-label="Show OrangeBuddy"><option value="always">Orange and time</option><option value="orange">Orange only</option><option value="hover">Time on hover</option></select></label>
+  <div id="sessionBox"></div><p id="sessionTip"></p>
+</div><div class="time"><span>Study time</span><b id="elapsed"></b></div>
+<div id="times"></div><h2>Questions completed</h2><div id="matrix"></div>
+<p class="hint">Distinct graded questions. Choose a count to see saved questions.</p></div>
+<div id="library">
+<section hidden id="prefs" aria-label="Settings"><div class="flex"><h1>Settings</h1><button class="push" id="done">Done</button></div>
+<div class="config"><div><h2>Appearance</h2><div id="controls"></div><label class="flex"><input type="checkbox" id="palette">Enhance AfterBoards dark colours</label>
+</div><div><h2>OrangeBuddy</h2><label class="flex"><input type="checkbox" id="tracking">Track study time</label>
+<label class="flex"><input type="checkbox" id="showCount">Show completed count on Buddy</label>
+<h2>Notebook</h2><label class="flex"><input type="checkbox" id="auto">Auto-save questions</label>
+<p>Recognized Topic Test, mock and sectional questions save as you see them. Open the review to add results and answers. Also saves graded video practice and Daily RC reviews. Images and RC passages stay on AfterBoards.</p>
+</div></div><details><summary>How it works</summary><p>Choose Save question in OrangeBuddy to save the current question. Check its details in the editor. For manual entry, highlight text first.</p><p>Today counts distinct graded notebook entries. Topic Tests and Daily RC use the displayed review date when available. Undated results use the day of the first recorded grade. Drafts, skips and notebook retries do not count. Deleting a saved question keeps its completion count.</p><p>Retry up to five wrong answers from the current filters, with due questions first. Choose a topic and level to practice all saved results in batches of up to five. Your official progress is unchanged.</p><p>Uninstalling clears local data. Export saves every question, answer and note in plain JSON. Anyone with the file can read it.</p></details>
+</section>
+<section id="sessions" hidden>
+<label for="sessionFilter">Study sessions</label>
+<select id="sessionFilter"><option value="">All sessions</option></select>
+<div id="sessionDetails" class="hint"></div>
+</section>
+<div class="flex heading"><h1 id="title">All questions</h1><input type="search" class="push" id="search" aria-label="Search questions" placeholder="Search questions or notes"></div>
+<div id="facets"><select id="area" aria-label="Subject"></select><select id="origin" aria-label="Source"></select><button id="onlyToday" aria-pressed="false">Today</button><button id="reset">Reset</button></div>
+<div class="flex summary"><div id="context"></div><button id="retry" class="push" hidden>Retry mistakes</button></div>
+<div id="list"></div><button id="more" hidden>Show more</button>
+</div></main></div>
+
+<dialog id="preview" aria-labelledby="importTitle"><h1 id="importTitle">Import notebook</h1><p id="importInfo" role="status"></p><div class="flex"><button id="cancelImport">Cancel</button><button id="confirmImport" class="primary push">Import</button></div></dialog>
+<dialog id="retrySession"  aria-labelledby="retryLabel">
+<div class="flex"><strong id="retryLabel" aria-live="polite">Retry mistakes</strong><button class="push" id="endRetry" aria-label="End session">✕</button></div>
+<div id="retryContent"></div><div id="retryError" role="alert"></div>
+</dialog>
+<dialog id="editor"><form id="form">
+<div class="flex"><h1 id="editing">Add question</h1><button type="button" id="close" class="push" aria-label="Cancel">✕</button></div>
+<label>Question<textarea id="prompt" required maxlength="8000" rows="4" placeholder="Type or paste the question"></textarea></label>
+<div class="columns"><label>Topic<input id="subject" maxlength="80" list="topics" placeholder="e.g. Algebra"></label><datalist id="topics"></datalist>
+<label>Level<select id="difficulty"><option value="0">Unknown</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>Test result<select id="result"><option value="saved">Saved only</option><option value="answered">Answered</option><option value="correct">Correct</option><option value="wrong">Wrong</option><option value="skipped">Skipped</option></select></label></div>
+<div class="columns"><label>Subject<select id="editArea"></select></label><label>Source<select id="editOrigin"></select></label></div><label>Choices · one per line<textarea id="choices" rows="3"></textarea></label>
+<label>Correct answer<textarea id="answer" maxlength="4000" rows="2"></textarea></label>
+<label>Notes · hidden until reveal<textarea id="notes" maxlength="2000" rows="2" placeholder="Where did you get stuck?"></textarea></label>
+<p id="error" role="alert"></p><div class="flex"><button type="button" id="remove">Delete</button><button class="primary push" type="submit">Save question</button></div>
+</form></dialog>
+<div role="status" id="toast" hidden></div></body></html>

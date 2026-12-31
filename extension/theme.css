@@ -1,0 +1,145 @@
+/* Native AfterBoards dark themes only. No sizing, typography or filters.
+   Keep ink and fill paired. A selected option is distinct from a grade. */
+@media screen and (forced-colors: none) {
+  html.dark[data-ab-colours="on"]:not([data-keep-light]) {
+    --brand: #ff994f !important;
+    --brand-foreground: #291708 !important;
+    --brand-hover: #ffb16e !important;
+    --brand-ink: #ffb578 !important;
+    --brand-soft: #492d1d !important;
+    --dk-theme: var(--brand) !important;
+    --dk-theme-soft: var(--brand-soft) !important;
+    --dk-theme-line: #aa6336 !important;
+    --dk-ink: #ffb578 !important;
+    --action: #80c5ff !important;
+    --on-action: #09263d !important;
+    --control-accent: #61b1ff !important;
+    --ring: #79c4ff !important;
+    --info: #82caff !important;
+    --info-soft: #143653 !important;
+    --info-ink: #c4e6ff !important;
+    --success: #50e0a4 !important;
+    --success-soft: #103e30 !important;
+    --success-ink: #a0f6cf !important;
+    --danger: #ff797e !important;
+    --danger-soft: #522128 !important;
+    --danger-ink: #ffb9be !important;
+    --danger-text: #ff8e94 !important;
+    --danger-strong: #ff797e !important;
+    --dk-green-soft: var(--success-soft) !important;
+    --dk-green-line: #379a71 !important;
+    --dk-green-ink: var(--success-ink) !important;
+    --dk-emerald-soft: var(--success-soft) !important;
+    --dk-emerald-line: #379a71 !important;
+    --dk-emerald-ink: var(--success-ink) !important;
+    --dk-red-soft: var(--danger-soft) !important;
+    --dk-red-line: #c35b64 !important;
+    --dk-red-ink: var(--danger-ink) !important;
+    --ds-success: var(--success-soft) !important;
+    --ds-success-foreground: var(--success-ink) !important;
+    --ds-soft-error: var(--danger-soft) !important;
+    --ds-soft-error-foreground: var(--danger-ink) !important;
+    --ds-hard-error: var(--danger) !important;
+    --chart-1: #ff994f !important;
+    --chart-2: #61bbff !important;
+    --chart-3: #50dba4 !important;
+    --chart-4: #b89aff !important;
+    --chart-5: #ff858f !important;
+    --sidebar-accent: #412b1e !important;
+    --sidebar-accent-foreground: #ffbe89 !important;
+    --muted-foreground: #b3b3ba !important;
+  }
+  /* Preserve the site's deeper black option. Lift only Charcoal's cards. */
+  html.dark.charcoal[data-ab-colours="on"]:not([data-keep-light]) {
+    --dk-page: #1b1b1d !important;
+    --dk-card: #252528 !important;
+    --dk-sidebar: #171719 !important;
+    --dk-bg-100: #303033 !important;
+    --dk-bg-200: #3b3b40 !important;
+    --background: var(--dk-page) !important;
+    --card: var(--dk-card) !important;
+    --popover: var(--dk-card) !important;
+    --sidebar: var(--dk-sidebar) !important;
+  }
+
+  html.dark[data-ab-colours="on"]:not([data-keep-light])
+  :is(.bg-brand,.bg-theme):not(section,:disabled,[aria-disabled=true],.stay-light,.stay-light *,.bg-danger-soft,.bg-success-soft,[data-state=correct],[data-state=incorrect],.correct,.incorrect) {
+    color: var(--brand-foreground) !important;
+  }
+  /* Charcoal sets these fills to literal white, bypassing its variables. */
+  html.dark.charcoal[data-ab-colours="on"]:not([data-keep-light])
+  :is(.bg-theme,.bg-brand,.bg-Orange,.bg-OrangeDark,.bg-theme-400,.bg-theme-500,.bg-theme-600,.bg-action):not(section,:disabled,[aria-disabled=true],.stay-light,.stay-light *,.bg-danger-soft,.bg-success-soft,[data-state=correct],[data-state=incorrect],.correct,.incorrect) {
+    background-color: var(--brand) !important;
+    color: var(--brand-foreground) !important;
+  }
+  html.dark.charcoal[data-ab-colours="on"]:not([data-keep-light])
+  .bg-action:not(section,:disabled,[aria-disabled=true],.stay-light,.stay-light *,.bg-danger-soft,.bg-success-soft,[data-state=correct],[data-state=incorrect],.correct,.incorrect) {
+    background-color: var(--action) !important;
+    color: var(--on-action) !important;
+  }
+  html.dark[data-ab-colours="on"]:not([data-keep-light])
+  :is(.bg-brand,.bg-theme,.bg-action):not(section,:disabled,[aria-disabled=true],.stay-light,.stay-light *,.bg-danger-soft,.bg-success-soft,[data-state=correct],[data-state=incorrect],.correct,.incorrect) .text-white:not(.stay-light *) {
+    color: inherit !important;
+  }
+  html.dark[data-ab-colours="on"]:not([data-keep-light])
+  :is(.bg-action,.bg-theme,.bg-brand).bg-success-soft:not(.stay-light,.stay-light *) {
+    background-color: var(--success-soft) !important;
+    color: var(--success-ink) !important;
+  }
+  html.dark[data-ab-colours="on"]:not([data-keep-light])
+  :is(.bg-action,.bg-theme,.bg-brand).bg-danger-soft:not(.stay-light,.stay-light *) {
+    background-color: var(--danger-soft) !important;
+    color: var(--danger-ink) !important;
+  }
+  /* Legacy fixed fills on Videos, Past Year Questions, its analyser and Testimonials. */
+  html.dark[data-ab-colours="on"]:not([data-keep-light])
+  :is(.bg-Orange,[class~="bg-[#ff8037]" i],[class~="bg-[#44adef]" i],[class~="bg-[#9594ff]" i]).text-white:not(:disabled,[aria-disabled=true],.stay-light,.stay-light *) {
+    color: #16171c !important;
+  }
+  html.dark[data-ab-colours="on"]:not([data-keep-light])
+  td.text-center[class~="text-black/25"]:not(.stay-light *) {
+    color: #b6b8c2 !important;
+  }
+
+}
+
+@media screen and (forced-colors: none) {
+  /* Only a leading, single-line number tile gets the contrasting ink. */
+  html.dark[data-ab-colours="on"][data-ab-page="words"]:not([data-keep-light])
+  :is(.bg-action,.bg-brand,.bg-theme,.bg-success-soft,.bg-danger-soft):not(.stay-light *)
+  > :is(div,span,p):first-child:is([class*="rounded"],[class*="size-"],.bg-background,.bg-white):not(:has(img,svg)) {
+    background-color:#142537 !important;color:#f5f9ff !important;
+  }
+  html.dark[data-ab-colours="on"][data-ab-page="words"]:not([data-keep-light])
+  :is(.bg-action,.bg-brand,.bg-theme,.bg-success-soft,.bg-danger-soft)
+  > :is(div,span):first-child[class*="rounded"] > :is(span,p):only-child { color:inherit !important }
+  /* The accent can be on the label or the input. Never paint the row. */
+  html.dark[data-ab-colours="on"]:not([data-keep-light])
+  :where(.uns label.accent-green-400 input,.uns label input.accent-green-400,label[data-ab-result="correct"] input):not(.stay-light *) {
+    --ab-choice:#50e0a4;
+  }
+  html.dark[data-ab-colours="on"]:not([data-keep-light])
+  :where(.uns label.accent-red-400 input,.uns label input.accent-red-400,label[data-ab-result="wrong"] input):not(.stay-light *) {
+    --ab-choice:#ff797e;
+  }
+  html.dark[data-ab-colours="on"]:not([data-keep-light])
+  :is(.uns label:is(.accent-red-400,.accent-green-400) input,.uns label input:is(.accent-red-400,.accent-green-400),label[data-ab-result] input)[type=radio]:checked:disabled:not(.stay-light *) {
+    background:radial-gradient(circle,var(--ab-choice) 0 35%,transparent 40%) !important;
+    outline:2px solid var(--ab-choice);outline-offset:-1px;border-radius:50%;opacity:1;appearance:none;
+    width:13px;height:13px;min-width:13px;align-self:center;
+  }
+  /* Desktop topic pill and the corresponding mobile dot. */
+  html.dark[data-ab-colours="on"][data-ab-page="rc"]:not([data-keep-light]) main span[data-ab-rc="pill"] {
+    background-color:hsl(var(--ab-hue) 41% 19%) !important;
+    color:hsl(var(--ab-hue) 85% 82%) !important;
+  }
+  html.dark[data-ab-colours="on"][data-ab-page="rc"]:not([data-keep-light]) main span[data-ab-rc="dot"] {
+    background-color:hsl(var(--ab-hue) 78% 70%) !important;
+  }
+  html[data-ab-page="leaderboard"][data-ab-colours="on"] main table tbody tr.cursor-pointer {
+    clip-path:inset(0 round 10px);
+  }
+  html[data-ab-page="leaderboard"][data-ab-colours="on"] main table :is(th,td):last-child.text-right {
+    padding-inline-end:12px;
+  }
+}
