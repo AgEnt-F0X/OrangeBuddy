@@ -284,6 +284,7 @@ async function loadSessions(){
   sessionOptions(abSessions);
 }
 sessionSelect.onchange=()=>{const selected=sessionSelect.value;clearFilters(selected)};
+let priorityId='';
 function render(){
   lastDay=day();
   const topic=$('topic').value,search=$('search').value.toLowerCase().trim();
@@ -334,6 +335,10 @@ function render(){
     b.querySelector('b').textContent=set.filter(filters[f]).length;
   });
   const matches=set.filter(filters[filter]);
+  if(priorityId&&filter==='all'){
+    const index=matches.findIndex(q=>q.id===priorityId);
+    if(index>0)matches.unshift(...matches.splice(index,1));
+  }
   if(filter==='due')matches.sort((a,b)=>(a.due||a.saved).localeCompare(b.due||b.saved));
   $('title').textContent=titles[filter];
   $('context').textContent=[topic,level?'Level '+level:unknownLevel?'Unknown level':'',todayOnly?Object.values(records).filter(q=>scoped(q)&&(!level||level===q.level)&&(!topic||topic===q.topic)).length+' completed':'',matches.length+' saved',pinned?'Pinned':'',filter==='due'?'Rate each retry to schedule the next review':''].filter(Boolean).join('   ·   ');
@@ -428,18 +433,19 @@ async function init(){
   const data=await local.get({abBook:{},abPin:null,abAuto:true,abRemoved:{},studyPaused:false,abShowCount:true,paletteEnabled:true,[ABStats.dateKey()]:{}});
   removed=data.abRemoved;times(data[ABStats.dateKey()]);
   $('tracking').checked=!data.studyPaused;$('showCount').checked=data.abShowCount;$('palette').checked=data.paletteEnabled;
-  book=data.abBook;pin=data.abPin;level=pin?.level||0;
-  $('auto').checked=data.abAuto;topics(pin?.topic||'');render();
+  book=data.abBook;pin=data.abPin;
+  const savedId=location.hash.startsWith('#saved/')?location.hash.slice(7):'';
+  if(savedId&&Object.hasOwn(book,savedId)){
+    // Show the saved card even when the default topic is pinned elsewhere.
+    priorityId=savedId;
+    history.replaceState(null,'',location.pathname);
+  }
+  level=priorityId?0:pin?.level||0;
+  $('auto').checked=data.abAuto;topics(priorityId?'':pin?.topic||'');render();
   if(popup)showToday(true);
   else if(location.hash==='#settings')preferences(true);
   if(location.hash.startsWith('#today/'))drill(location.hash.slice(7));
-  if(location.hash.startsWith('#new-')){
-    const key=location.hash.slice(5);
-    const draft=(await chrome.storage.session.get(key))[key];
-    await chrome.storage.session.remove(key);
-    history.replaceState(null,'',location.pathname);edit(draft);
-    if(draft?.id)$('editing').textContent='Question saved';
-  }
+
 }
 setInterval(()=>{if(lastDay!==day()){lastDay=day();local.get(ABStats.dateKey()).then(x=>times(x[ABStats.dateKey()]||{}));render()}},10000);
 

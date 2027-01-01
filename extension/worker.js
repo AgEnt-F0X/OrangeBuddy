@@ -167,44 +167,9 @@ async function handleNote(m,from,internal){
   }
   if(!internal&&(await local.get('abPower')).abPower===false)return;
   if(m.op==='open'){
-    if(m.newEntry){
-      const draftId=crypto.randomUUID();
-      const raw=m.draft&&typeof m.draft==='object'?m.draft:{prompt:m.prompt};
-      const sanitize=(v,n)=>typeof v==='string'?v.slice(0,n).replace(/https?:\/\/\S+/ig,'[link]').trim():'';
-      const context=await readContext();
-      const validCtx=path.startsWith('/practice/')&&context?.time>Date.now()-1800000?context:null;
-      const statuses=['wrong','correct','skipped','answered','saved'];
-      const lvl=Number(raw.level);
-      const draft={
-        source:raw.source,subject:raw.subject,prompt:sanitize(raw.prompt,8000),
-        choices:Array.isArray(raw.choices)?raw.choices.slice(0,12).map(c=>sanitize(c,1500)).filter(Boolean):[],
-        topic:sanitize(raw.topic,80)||sanitize(validCtx?.topic,80),
-        level:[1,2,3,4,5].includes(lvl)?lvl:([1,2,3,4,5].includes(Number(validCtx?.level))?Number(validCtx.level):0),
-        status:statuses.includes(raw.status)?raw.status:'saved',
-        answer:sanitize(raw.answer,4000)
-      };
-      // Explicit Save works even when passive review capture is turned off.
-      if(!internal&&m.saveNow&&draft.prompt){
-        const {abBook:book={},abRemoved={}}=await local.get(['abBook','abRemoved']);
-        const today=ABStats.dateKey().slice(6);
-        const previous=new Set(Object.values(book).filter(q=>q.completed).map(q=>q.id));
-        const saved=ABNotebook.save(book,{...draft,auto:true},today,completionDay({...draft,reviewDay:raw.reviewDay},context,today));
-        if(saved){
-          const restored=await restoreCredit(saved,abRemoved);
-          await local.set({abBook:book,abRemoved});
-          if(!restored&&saved.completed===today&&!previous.has(saved.id))await credit(from.tab.id,[saved.id]);
-          Object.assign(draft,saved);
-        }
-      }
-      if(!session){
-        if(!draft.id)throw Error('Session storage is required to open this draft.');
-        await chrome.tabs.create({url:ownPage,active:m.background!==true});
-        return {saved:true};
-      }
-      await session.set({[draftId]:draft});
-      await chrome.tabs.create({url:ownPage+'#new-'+draftId,active:m.background!==true});
-      return {saved:!!draft.id};
-     }else await chrome.tabs.create({url:ownPage+(/^[a-z]+\/[a-z]+\/[0-5]\/\d{4}-\d\d-\d\d$/.test(m.focus)?'#today/'+m.focus:''),active:m.background!==true});
+    const focus=/^[a-z]+\/[a-z]+\/[0-5]\/\d{4}-\d\d-\d\d$/.test(m.focus)?'#today/'+m.focus:
+      /^[a-f0-9-]{36}$/i.test(m.savedId)?'#saved/'+m.savedId:'';
+    await chrome.tabs.create({url:ownPage+focus,active:m.background!==true});
     return;
   }
   const {abBook:book={},abAuto=true,abRemoved={}}=await local.get(['abBook','abAuto','abRemoved']);
@@ -221,21 +186,28 @@ async function handleNote(m,from,internal){
     return {amount};
   }
   const newGrades=[];
-  if(m.op==='capture'&&!internal){
+  const explicit=m.op==='save-visible'&&!internal;
+  let savedId;
+  if((m.op==='capture'||explicit)&&!internal){
     const previous=new Set(Object.values(book).filter(q=>q.completed).map(q=>q.id));
-    if(!abAuto)return;
+    if(!abAuto&&!explicit)return;
     const context=await readContext();
-    for(const q of m.items.slice(0,60)){
+    for(const q of explicit?[m.item]:m.items.slice(0,60)){
       if(q.source==='topic'&&path.startsWith('/practice/')&&context?.time>Date.now()-1800000){
         if(!q.topic)q.topic=context.topic;
         if(!q.level)q.level=context.level;
       }
-      if(Object.keys(abRemoved).length){
+      if(!explicit&&Object.keys(abRemoved).length){
         const hash=await digest(q);
         if(Object.values(abRemoved).some(r=>r.hash===hash))continue;
       }
       const completed=completionDay(q,context,today);
       const saved=ABNotebook.save(book,{...q,id:null,auto:true},today,completed);
+      if(explicit){
+        if(!saved)throw Error('Could not match this question. Wait for the options and try again.');
+        savedId=saved.id;
+        if(await restoreCredit(saved,abRemoved))continue;
+      }
       if(saved?.completed===today&&!previous.has(saved.id)){
         previous.add(saved.id);newGrades.push(saved.id);
       }
@@ -251,6 +223,7 @@ async function handleNote(m,from,internal){
   else return;
   await local.set({abBook:book,abRemoved});
   if(newGrades.length)await credit(from.tab.id,newGrades);
+  if(explicit)return {savedId};
 }
 chrome.runtime.onMessage.addListener((m,from,reply)=>{
   if(m?.type!=='ab-notes'||from.id!==chrome.runtime.id)return;

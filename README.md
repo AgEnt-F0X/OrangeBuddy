@@ -20,7 +20,7 @@
 
 [▶ Watch the Chrome installation video (Windows, 51 seconds)](https://agent-f0x.github.io/OrangeBuddy/#chrome-video)
 
-[Download the Chromium ZIP](https://github.com/AgEnt-F0X/OrangeBuddy/releases/download/v1.0.0/OrangeBuddy-V1-Chromium.zip) and extract it to a permanent folder.
+[Download the Chromium ZIP](https://github.com/AgEnt-F0X/OrangeBuddy/releases/latest/download/OrangeBuddy-V1-Chromium.zip) and extract it to a permanent folder.
 
 1. Open `chrome://extensions`, `brave://extensions`, `edge://extensions` or `vivaldi://extensions`.
 2. Enable **Developer mode**, click **Load unpacked**, and select the extracted folder containing `manifest.json`. If you downloaded the whole repository, choose its `extension` subfolder instead.
@@ -30,7 +30,7 @@
 
 [OrangeBuddy on Firefox Add-ons](https://addons.mozilla.org/firefox/addon/orangebuddy/) is awaiting review. The page may be unavailable until approval. Once published, choose **Add to Firefox** for a permanent installation.
 
-For temporary desktop testing only, extract the [Firefox ZIP](https://github.com/AgEnt-F0X/OrangeBuddy/releases/download/v1.0.0/OrangeBuddy-V1-Firefox.zip). Open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on** and select `manifest.json`. This lasts until Firefox restarts.
+For temporary desktop testing only, extract the [Firefox ZIP](https://github.com/AgEnt-F0X/OrangeBuddy/releases/latest/download/OrangeBuddy-V1-Firefox.zip). Open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on** and select `manifest.json`. This lasts until Firefox restarts.
 
 > [!IMPORTANT]
 > Updating an existing copy? Export your notebook first. Keep the original unpacked folder path, replace its contents and click **Reload**. Refresh AfterBoards outside any active test. A different installation can use separate storage.

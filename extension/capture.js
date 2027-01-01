@@ -1,7 +1,7 @@
 (()=>{
   const store=chrome.storage.local;
   const send=(op,data={})=>new Promise(resolve=>{
-    if(op==='capture'||op==='open')data={...data,path:location.pathname};
+    if(op==='capture'||op==='save-visible'||op==='open')data={...data,path:location.pathname};
     if(!chrome.runtime?.id)return resolve({error:'Reload this tab to use the notebook.'});
     chrome.runtime.sendMessage({type:'ab-notes',op,...data},response=>resolve(response||{error:chrome.runtime.lastError?.message||'Save failed'}));
   });
@@ -419,16 +419,36 @@
   const topicAttempt=()=>!!(exam()&&!examReview())||/^\/practice\/(?:topicExam|topic-test)(?:\/attempt)?\/?$/i.test(location.pathname);
   // During an attempt, store only the rendered question and choices. Never
   // infer a grade from the selected radio or read what the student typed.
-  function topicDrafts(){
+  function topicDrafts(currentOnly=false){
     const items=[];
-    for(const card of findCards()){
+    const cards=findCards();
+    if(currentOnly){
+      const current=cards.map(card=>({card,area:overlap(card)})).filter(x=>x.area)
+        .sort((a,b)=>b.area-a.area)[0];
+      if(!current)return [];
+      cards.splice(0,cards.length,current.card);
+    }
+    for(const card of cards){
       if(!visible(card)||card.closest('nav,aside,header,dialog,[role=dialog],'+feedback))continue;
       const options=[...card.querySelectorAll(optionSelector)].filter(el=>visible(el)&&!el.closest(feedback)&&!el.parentElement.closest(optionSelector));
+      // Some Topic Tests use a group of plain buttons instead of radios.
+      if(!options.length&&card.matches('.uns.mx-11.mt-5')){
+        const groups=new Map();
+        for(const el of card.querySelectorAll('button:enabled')){
+          if(!visible(el)||el.closest(feedback)||!el.innerText.trim()||
+            /^(?:next|previous|submit|save|clear|mark|report|skip|exit|finish|review|back)/i.test(el.innerText.trim()))continue;
+          const parent=el.parentElement;
+          if(!groups.has(parent))groups.set(parent,[]);
+          groups.get(parent).push(el);
+        }
+        const rows=[...groups.values()].filter(g=>g.length>=2&&g.length<=12);
+        if(rows.length===1)options.push(...rows[0]);
+      }
       const entry=card.querySelector('input:is([type=number],[type=text],:not([type])):enabled,textarea:enabled');
       const mcq=options.some(el=>el.matches('[role=radio]:not([aria-disabled=true])')||(card.matches('.uns.mx-11.mt-5')&&el.matches('button:enabled'))||el.querySelector('input[type=radio]:enabled'));
       if(!mcq&&!visible(entry))continue;
       if([...card.querySelectorAll('.katex')].some(k=>visible(k)&&!k.querySelector('.katex-mathml,.katex-html')?.textContent.trim()))continue;
-      const parts=[...card.querySelectorAll(stems+',.responsive-latex-container')].filter(n=>visible(n)&&!n.closest(optionSelector+','+feedback)&&!n.querySelector(stems+',.responsive-latex-container'));
+      const parts=[...card.querySelectorAll(stems+',.responsive-latex-container')].filter(n=>visible(n)&&!n.closest(optionSelector+','+feedback)&&!options.some(el=>el.contains(n))&&!n.querySelector(stems+',.responsive-latex-container'));
       const stem=parts.length===1?parts[0]:card.querySelector(':scope > .mt-3.text-lg');
       const prompt=read(stem,feedback+','+optionSelector);
       const choices=options.map(el=>removeLabels(read(el,feedback)));
@@ -545,26 +565,48 @@
         &&/\/(?:topicExam|topic-test|attempt|exam|test|mock(?:s|Exam)?|sectional(?:s|Exam)?)(?:\/|$)/i.test(location.pathname);
       send('open',{...data,background}).then(res=>{
         if(res.error)notice='Could not open the notebook.';
-        else if(background)notice=res.saved?'Saved. Edit in the background tab.':(data.newEntry?'Draft':'Notebook')+' opened in a background tab.';
+        else if(background)notice='Notebook opened in a background tab.';
         display();
       });
     }
-    button.onclick=()=>openNotebook();
+    let savedId='';
+    button.onclick=()=>openNotebook({savedId});
     const saveButton=root.querySelector('#saveQ');
 
     document.addEventListener('selectionchange',()=>{
       const sel=getSelection();
       if(sel&&!sel.isCollapsed&&sel.anchorNode?.getRootNode()===document){selected=sel.toString().slice(0,8000);selectedAt=Date.now();selectedNode=sel.anchorNode.parentElement}
     });
-    saveButton.onclick=()=>{
-      const hasSel=Date.now()-selectedAt<30000&&selected.trim();
-      const draft=identify(extractDraft()||{});
-      if(hasSel&&selectedNode?.isConnected&&overlap(selectedNode)&&selectedNode.textContent.includes(selected)){
-        openNotebook({newEntry:true,prompt:selected});
-      }else{
-        openNotebook({newEntry:true,draft,saveNow:!!(draft.detected&&draft.prompt)});
+    saveButton.onclick=async()=>{
+      if(saveButton.disabled)return;
+      saveButton.disabled=true;
+      captureError='';
+      try{
+        const attempt=topicAttempt();
+        let item=attempt?topicDrafts(true)[0]:null;
+        if(!item){
+          const draft=extractDraft();
+          if(draft?.detected&&draft.prompt)item=identify(draft);
+        }
+        if(!item&&Date.now()-selectedAt<30000&&selected.trim()&&selectedNode?.isConnected&&
+          overlap(selectedNode)&&selectedNode.textContent.includes(selected)){
+          item=identify({prompt:selected.trim(),choices:[],status:'saved'});
+        }
+        if(!item){
+          notice='No question detected. Highlight the question text and try again.';
+          return;
+        }
+        notice='Saving…';display();
+        const result=await send('save-visible',{item});
+        if(result.savedId){
+          savedId=result.savedId;
+          notice='Saved to Notebook';
+        }else notice=result.error||'Could not save this question. Try again.';
+      }catch{
+        notice='Could not save. Reload this page after the test.';
+      }finally{
+        selected='';saveButton.disabled=false;display();
       }
-      selected='';
     };
     display();
   };

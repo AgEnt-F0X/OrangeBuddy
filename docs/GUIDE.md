@@ -61,19 +61,19 @@ Use **All sessions** or **Reset** to leave the selected session. Session time is
 
 Click **completed today** to open the daily summary. Choose a nonzero cell to open the matching questions. The table groups distinct credits by Quants, VA and Other as available. Topic Test levels use Roman numerals. Other sources include video practice, mocks, sectionals and Daily RC. Columns and rows depend on the data present.
 
-A saved draft is a card. A credit requires a graded or answered record. Skips do not earn credit. Recognized review dates can place a result on an earlier day. Without a reliable date, the first recorded grade supplies the day. Reopening a matched question should not count it twice. Removing a card preserves its prior credit.
+An ungraded question appears under All questions. A credit requires a graded or answered record. Skips do not earn credit. Recognized review dates can place a result on an earlier day. Without a reliable date, the first recorded grade supplies the day. Reopening a matched question should not count it twice. Removing a card preserves its prior credit.
 
 ## Capture
 
 | Screen | What to expect |
 | --- | --- |
-| Topic Test attempt | Recognized visible questions can become drafts with topic and level. Open the review to attach results. |
+| Topic Test attempt | Save the visible question with its topic and level in one click. Open the review to attach results. |
 | Mock or sectional | Supported attempts and reviews can save questions. Check the subject when switching between sections. |
 | Video practice | Graded questions can save automatically. An ungraded selection alone is insufficient. |
 | Daily RC | Review capture keeps the question and recognized choices. The original passage stays on AfterBoards. |
 | Other pages | Try **Save question**, highlight relevant text or use **Add question** in the notebook. |
 
-**Save question** tries to read the current visible question. Check the populated fields before relying on the result. The extension does not fetch a hidden test bank. Site changes, image-only questions, complex formulae and missing review labels can limit extraction.
+**Save question** saves the visible question directly to your notebook. Open Notebook from Buddy to see it first. The extension does not fetch a hidden test bank. Site changes, image-only questions, complex formulae and missing review labels can limit extraction.
 
 ![Edit question dialog with topic, level, subject, source, answer and notes](images/editor.png)
 

@@ -102,7 +102,7 @@ globalThis.ABBuddy=function(actions){
       <div class="options"><select id="subject" aria-label="Subject"><option value="">Auto subject</option><option value="quants">Quants</option><option value="va">Verbal ability</option><option value="other">Other</option></select>
       <select id="activity" aria-label="Activity"><option value="">Auto activity</option><option value="practice">Practice</option><option value="video">Videos</option><option value="reading">Reading</option><option value="browse">Exclude</option></select></div>
       <hr><details id="completedRows"><summary>Completed today</summary><div></div></details><label title="Distinct graded notebook questions by review date, or first recorded grade if undated"><input type="checkbox" id="showQs">Show graded questions today</label>
-      <div class="row"><button id="notebook">Notebook</button><button id="saveQ" title="Save the question on screen and edit its details">+ Save question</button></div><small id="noteStatus" role="status"></small>
+      <div class="row"><button id="notebook">Notebook</button><button id="saveQ" title="Save the current question directly to your notebook">+ Save question</button></div><small id="noteStatus" role="status"></small>
       <footer><small>Estimates on this browser<br>Subject and activity overlap.</small><button id="pause">Pause</button></footer>
     </section>
     <div class="dock"><button id="toggle" aria-expanded="false" aria-label="Open study time"><span id="short"></span><span id="questionCount"></span></button><button id="shrink" aria-label="Minimize timer" title="Minimize timer">&minus;</button></div>

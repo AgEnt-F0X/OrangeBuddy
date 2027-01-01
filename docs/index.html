@@ -25,14 +25,14 @@ header nav{flex-wrap:wrap}
 <header><b><img src="OrangeBuddy.png" width="42" alt="">OrangeBuddy</b><nav><a href="demo.html">Demo video</a><a href="https://github.com/AgEnt-F0X/OrangeBuddy">GitHub ↗</a><a href="#install">Install</a><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="https://github.com/AgEnt-F0X/OrangeBuddy/issues">Report a bug ↗</a></nav></header>
 <main><section id="hero"><div><div class="label">AFTERBOARDS &nbsp; / &nbsp; DESKTOP &nbsp; / &nbsp; V1</div><h1>Missed a question?<br><em>Try it again.</em></h1>
 <p>Save questions as you study on AfterBoards. Revisit mistakes by topic and level, start a timed session and see how much time you spend on Quants and VA.</p>
-<a class="cta" download href="https://github.com/AgEnt-F0X/OrangeBuddy/releases/download/v1.0.0/OrangeBuddy-V1-Chromium.zip">↓ &nbsp; Download OrangeBuddy</a><br><small>Chrome, Edge, Brave &amp; Vivaldi · ZIP · 92 KB · v1.0.0</small><p><a href="#install">See installation steps ↓</a> · <a href="https://addons.mozilla.org/firefox/addon/orangebuddy/">Firefox (pending review)</a></p></div>
+<a class="cta" download href="https://github.com/AgEnt-F0X/OrangeBuddy/releases/latest/download/OrangeBuddy-V1-Chromium.zip">↓ &nbsp; Download OrangeBuddy</a><br><small>Chrome, Edge, Brave &amp; Vivaldi · ZIP · v1.0.1</small><p><a href="#install">See installation steps ↓</a> · <a href="https://addons.mozilla.org/firefox/addon/orangebuddy/">Firefox (pending review)</a></p></div>
 <figure><img src="images/buddy.png" alt="OrangeBuddy showing a sample study session with subject, activity and idle time totals"></figure></section>
 <section id="install"><h2>Choose your browser</h2><div class="row" id="choices"><button aria-pressed="true">Chrome</button><button>Edge</button><button>Brave</button><button>Vivaldi</button><button>Firefox</button><button>Safari</button></div>
 <div id="status" aria-live="polite" hidden><div id="moz"><h3>Firefox · Awaiting review</h3><p>Once Mozilla publishes <a href="https://addons.mozilla.org/firefox/addon/orangebuddy/">OrangeBuddy on Firefox Add-ons</a>, choose <b>Add to Firefox</b> and confirm. The store page may be unavailable during review. The Chromium ZIP is incompatible with Firefox.</p></div>
 <div id="apple"><h3>Safari · Unavailable</h3><p>OrangeBuddy has no installable Safari app yet. The desktop ZIP won't work in Safari. On a Mac, use one of the four Chromium browsers above.</p></div></div>
 <div id="chrome-video"><h3>Install OrangeBuddy in Chrome <small>· Windows · 51 sec</small></h3>
 <video controls playsinline preload="metadata" aria-label="Chrome installation walkthrough on Windows" src="install-chrome.mp4#t=0.6"><a href="install-chrome.mp4">Watch the installation video</a></video></div>
-<ol><li><b>Extract the ZIP</b><a download href="https://github.com/AgEnt-F0X/OrangeBuddy/releases/download/v1.0.0/OrangeBuddy-V1-Chromium.zip">Download the extension</a> and extract it to a permanent folder. Keep the folder in place after installation.</li>
+<ol><li><b>Extract the ZIP</b><a download href="https://github.com/AgEnt-F0X/OrangeBuddy/releases/latest/download/OrangeBuddy-V1-Chromium.zip">Download the extension</a> and extract it to a permanent folder. Keep the folder in place after installation.</li>
 <li><b>Open Extensions</b>Paste this address into your browser’s address bar and turn on Developer mode.<code id="addr">chrome://extensions/</code><button id="copy">Copy address</button></li>
 <li><b>Load unpacked</b>Click <strong>Load unpacked</strong> and select the extracted folder containing <strong>manifest.json</strong>. Refresh <a href="https://www.afterboards.in/">AfterBoards</a> and look for the orange.</li></ol>
 </section>
@@ -102,21 +102,21 @@ header nav{flex-wrap:wrap}
 <article id="guide-3"><div><div class="label">04 / COUNTS</div><h3>Break down your questions</h3><p>Open a count to see the questions behind it. Compare Topic Test levels, mocks, sectionals, video practice and Daily RC across subjects.</p>
 <details><summary>What counts as completed</summary>
 <p>Click <strong>completed today</strong> to open the daily summary. Choose a nonzero cell to open the matching questions. The table groups distinct credits by Quants, VA and Other as available. Topic Test levels use Roman numerals. Other sources include video practice, mocks, sectionals and Daily RC. Columns and rows depend on the data present.</p>
-<p>A saved draft is a card. A credit requires a graded or answered record. Skips do not earn credit. Recognized review dates can place a result on an earlier day. Without a reliable date, the first recorded grade supplies the day. Reopening a matched question should not count it twice. Removing a card preserves its prior credit.</p>
+<p>An ungraded question appears under All questions. A credit requires a graded or answered record. Skips do not earn credit. Recognized review dates can place a result on an earlier day. Without a reliable date, the first recorded grade supplies the day. Reopening a matched question should not count it twice. Removing a card preserves its prior credit.</p>
 </details>
 </div>
 <div class="shots">
 <a href="images/today.png"><img loading="lazy" width="651" height="534" src="images/today.png" alt="OrangeBuddy Counts — today"></a>
 </div>
 </article>
-<article id="guide-4"><div><div class="label">05 / CAPTURE</div><h3>Save questions as you practise</h3><p>Buddy can save a draft during a test and add the result when you open the review. Use Save question for the current screen or add a question by hand.</p>
+<article id="guide-4"><div><div class="label">05 / CAPTURE</div><h3>Save questions as you practise</h3><p>Buddy can save questions during a test and add results when you open the review. Use Save question for the current screen or add a question by hand.</p>
 <details><summary>Supported pages and capture limits</summary>
-<p><strong>Topic Test attempt</strong> — Recognized visible questions can become drafts with topic and level. Open the review to attach results.</p>
+<p><strong>Topic Test attempt</strong> — Save the visible question with its topic and level in one click. Open the review to attach results.</p>
 <p><strong>Mock or sectional</strong> — Supported attempts and reviews can save questions. Check the subject when switching between sections.</p>
 <p><strong>Video practice</strong> — Graded questions can save automatically. An ungraded selection alone is insufficient.</p>
 <p><strong>Daily RC</strong> — Review capture keeps the question and recognized choices. The original passage stays on AfterBoards.</p>
 <p><strong>Other pages</strong> — Try <strong>Save question</strong>, highlight relevant text or use <strong>Add question</strong> in the notebook.</p>
-<p><strong>Save question</strong> tries to read the current visible question. Check the populated fields before relying on the result. The extension does not fetch a hidden test bank. Site changes, image-only questions, complex formulae and missing review labels can limit extraction.</p>
+<p><strong>Save question</strong> saves the visible question directly to your notebook. Open Notebook from Buddy to see it first. The extension does not fetch a hidden test bank. Site changes, image-only questions, complex formulae and missing review labels can limit extraction.</p>
 <p>Use <strong>Edit</strong> to correct the prompt, topic, level, result, subject, source, choices, answer or notes. Put each choice on its own line. <strong>Delete</strong> asks for confirmation. Repeated captures try to match existing records and preserve manual corrections.</p>
 </details>
 </div>
