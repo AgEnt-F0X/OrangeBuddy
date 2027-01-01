@@ -102,3 +102,22 @@ test('AC3-independent-rating', () => {
     assert.notDeepEqual(schedules[0], schedules[1]);
   }
 });
+
+test('Topic review updates saved cards without erasing corrections or guessing a position',()=>{
+  const {save}=api(),book={};
+  const item={...question('saved'),source:'topic',auto:true,answer:''};
+  const first=save(book,item,today);
+  const old=save(book,{...first,notes:'keep this'},today);
+  save(book,{...item,answer:'4',choices:[],status:'skipped'},tomorrow);
+  assert.equal(book[first.id].answer,'4');
+  assert.equal(book[first.id].notes,'keep this');
+  assert.equal(book[first.id].completed,null);
+  save(book,{...item,answer:'5',status:'correct'},tomorrow);
+  assert.equal(book[old.id].answer,'4');
+  assert.equal(Object.keys(book).length,1);
+  const second=save(book,{...item,prompt:'Which is greater?'},today);
+  save(book,{...item,prompt:second.prompt,choices:[],answer:'Option 1'},tomorrow);
+  assert.equal(book[second.id].answer,'');
+  save(book,{...item,prompt:second.prompt,choices:['1','2'],answer:'2'},tomorrow);
+  assert.equal(book[second.id].answer,'');
+});

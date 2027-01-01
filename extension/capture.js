@@ -123,6 +123,59 @@
       subject:subject!=='other'?subject:/VA Sectional/i.test(context)?'va':/\b(MCQ|SA|QA) Sectional/i.test(context)?'quants':ABStats.subjectOf(topic),
       explanation:result?lines.slice(1).join('\n').slice(0,12000):''};
   }
+  function topicButtons(card,options){
+    // Some Topic Tests use a group of plain buttons instead of radios.
+    if(!options.length&&card.matches('.uns.mx-11.mt-5,[data-question],.question-card')){
+      const groups=new Map();
+      for(const el of card.querySelectorAll('button')){
+        if(!visible(el)||el.closest(feedback)||!el.innerText.trim()||
+          /^(?:next|previous|submit|save|clear|mark|report|skip|exit|finish|review|back)\b/i.test(el.innerText.trim()))continue;
+        const parent=el.parentElement;
+        if(!groups.has(parent))groups.set(parent,[]);
+        groups.get(parent).push(el);
+      }
+      const rows=[...groups.values()].filter(g=>g.length>=2&&g.length<=12);
+      if(rows.length===1)options.push(...rows[0]);
+    }
+  }
+  // Only use visible solution text or an explicit correctness marker.
+  // A checked radio or a typed response is never an answer key by itself.
+  function topicKey(card,options,choices){
+    const pattern=/^(?:[✅❌✓✔✗✘]\uFE0F?\s*)?(?:the\s+)?(correct\s+(?:answer|option|choice|response)|answer key|answer)(?:\s+is)?(?:\s*[:=–—-]\s*|\s+|$)(.*)$/i;
+    const position=i=>i>=0&&i<choices.length?'Option '+(i+1)+' ('+String.fromCharCode(65+i)+'): '+choices[i]:'';
+    const scopes=[card];
+    const next=card.nextElementSibling;
+    if(next&&next.matches('.solution,.explanation,[data-feedback],.rounded-2xl')&&!next.querySelector(markers)&&!next.matches(markers))scopes.push(next);
+    for(const root of scopes){
+      const nodes=[root,...root.querySelectorAll('p,div,span,b,strong,h3,h4,h5,li,td,dt,.correct-answer,[data-correct-answer]')];
+      for(const el of nodes){
+        const explicit=el.matches('.correct-answer,[data-correct-answer]');
+        if(!explicit&&!/^(?:[✅❌✓✔✗✘]\uFE0F?\s*)?(?:the\s+)?(?:correct|answer)/i.test(el.textContent.trim()))continue;
+        if(!visible(el)||el.closest(optionSelector+','+stems+',.katex,button'))continue;
+        const lines=read(el).split('\n').map(t=>t.trim()).filter(Boolean);
+        const match=lines[0]?.match(pattern);
+        if(!match&&!explicit)continue;
+        const kind=match?.[1]?.toLowerCase()||'';
+        if(kind==='answer'&&!el.closest('.solution,.explanation,[data-feedback],.rounded-2xl')&&!explicit)continue;
+        let value=match?match[2].trim():lines[0];
+        if(!value)value=lines[1]||(el!==root&&el.nextElementSibling&&!el.nextElementSibling.matches(markers+','+optionSelector)?
+          read(el.nextElementSibling).split('\n')[0].trim():'');
+        if(!value||value.length>1500||/^(?:solution|explanation|your answer|question|report|show solution|next)\b/i.test(value))continue;
+        const m=value.match(/^(?:(?:option|choice)\s*)?[\[(]?([1-9]|1[0-2]|[a-l])[\]).]?(?:\s*[:–-]\s*.*)?$/i);
+        if(m&&(/option|choice/.test(kind)||/^(option|choice)\b/i.test(value)||choices.length&&/^[a-l]$/i.test(m[1]))){
+          const i=/^\d+$/.test(m[1])?+m[1]-1:m[1].toUpperCase().charCodeAt(0)-65;
+          if(!choices.length||position(i))return {answer:position(i)||'Option '+(i+1)};
+          continue;
+        }
+        return {answer:value};
+      }
+    }
+    const marked=options.filter(el=>el.matches('[data-correct=true],.correct-answer')||
+      [...el.querySelectorAll('[data-correct=true],.correct-answer')].some(visible)||
+      (review()||el.matches(':disabled')||el.querySelector('input:disabled'))&&el.matches('.border-Green,.bg-GreenVeryLight'));
+    if(marked.length===1&&options.length===choices.length)return {answer:position(options.indexOf(marked[0]))};
+    return {};
+  }
   function extract(card){
     if(examReview()&&card.matches('section.questions.uns'))return examQuestion(card);
     if(!visible(card)||card.closest('nav,aside,header'))return;
@@ -174,19 +227,26 @@
     const chosen=fieldValue(chosenRe);
     const options=[...card.querySelectorAll(optionSelector)].filter(el=>visible(el)&&!el.parentElement.closest(optionSelector)
       &&!el.closest(feedback)&&!(solBox&&solBox!==card&&solBox.contains(el)));
+    const topicPage=!daily&&!exam()&&/^\/practice\//i.test(location.pathname);
+    if(topicPage)topicButtons(card,options);
     const choices=options.map(el=>removeLabels(read(el,feedback))).filter(Boolean);
+    const key=topicPage?topicKey(card,options,choices):{};
     const solMatch=solHead?read(solHead).trim().match(solHeaderRe):null;
     const solMark=solMatch?.[1]||'';
     const solKind=solMatch?.[2]?.toLowerCase()||'';
     const solVal=solMatch?.[3]?.trim()||'';
     const answerNode=[...card.querySelectorAll('[data-correct-answer],.correct-answer')].find(el=>visible(el)&&!el.closest(optionSelector));
-    let answer=read(answerNode).replace(correct,'').trim();
+    let answer=key.answer||read(answerNode).replace(correct,'').trim();
     if(!answer){
       if(solKind==='correct option'&&/^\d+$/.test(solVal)){
         const idx=Number(solVal);
         answer=idx>=1&&idx<=choices.length?'Option '+idx+' ('+String.fromCharCode(64+idx)+'): '+choices[idx-1]:'Option '+idx;
       }else if(solVal)answer=solVal;
       else answer=fieldValue(correct);
+    }
+    if(topicPage&&!answer&&signal==='correct'&&review()){
+      const checked=options.filter(el=>el.querySelector('input[type=radio]:checked:disabled'));
+      if(checked.length===1&&options.length===choices.length)answer=choices[options.indexOf(checked[0])];
     }
     const label=v=>v.match(/^(?:option\s+)?\(?([A-E])\)?\.?$/i)?.[1].toUpperCase();
     if(review()){
@@ -214,8 +274,8 @@
     }
     if(daily&&(!answer||!signal))return;
     if(!signal&&!answer&&!gradeLines.some(x=>/^solution\s*:?$/i.test(x)))return;
-    const latexParts=!parts[0]?[...card.querySelectorAll('.responsive-latex-container')].filter(el=>visible(el)&&!passage?.contains(el)&&!el.closest(optionSelector)&&!(solBox&&solBox.contains(el))&&!el.querySelector('.responsive-latex-container')):[];
-    const stem=parts[0]||(latexParts.length===1?latexParts[0]:null);
+    const latexParts=!parts[0]?[...card.querySelectorAll('.responsive-latex-container')].filter(el=>visible(el)&&!passage?.contains(el)&&!el.closest(optionSelector+','+feedback)&&!options.some(o=>o.contains(el))&&!(solBox&&solBox.contains(el))&&!el.querySelector('.responsive-latex-container')):[];
+    const stem=parts[0]||(topicPage&&card.querySelector(':scope > .mt-3.text-lg'))||(latexParts.length===1?latexParts[0]:null);
     let prompt=read(stem,feedback+','+optionSelector).split(/\n\s*(?:(?:[✅❌]\s*)?(?:correct|your) (?:answer|option)|solution|explanation|answer key)(?:\s*[:\-]|\s*$)/im)[0].trim();
     if(!prompt){
       const start=lines.findIndex(x=>/^(?:question|q\.?)(?:\s*(?:no\.?|number))?\s*#?\d+\b/i.test(x));
@@ -251,7 +311,10 @@
       const date=[...document.querySelectorAll('main [data-review-date],main .review-date')].find(visible);
       return {prompt,topic,level:0,status:signal||'saved',answer,choices,explanation,reviewDay:ABStats.reviewDay(date?.textContent)};
     }
-    return {prompt,topic,level,status:signal||'saved',answer,choices};
+    const solution=card.querySelector('.solution,.explanation,[data-explanation]')||solBox;
+    const explanation=solution&&solution!==card&&visible(solution)&&!solution.contains(stem)?
+      read(solution).split('\n').filter(line=>!solHeaderRe.test(line.trim())).join('\n').trim().slice(0,12000):'';
+    return {prompt,topic,level,status:signal||'saved',answer,choices,explanation};
   }
   let auto=true,power=true,enabled=false,lastPath='',task,remembered='',captureError='',book={},show=true,notice='';
   let label,button,count,check,summary,openRow,removed={};
@@ -431,21 +494,17 @@
     for(const card of cards){
       if(!visible(card)||card.closest('nav,aside,header,dialog,[role=dialog],'+feedback))continue;
       const options=[...card.querySelectorAll(optionSelector)].filter(el=>visible(el)&&!el.closest(feedback)&&!el.parentElement.closest(optionSelector));
-      // Some Topic Tests use a group of plain buttons instead of radios.
-      if(!options.length&&card.matches('.uns.mx-11.mt-5')){
-        const groups=new Map();
-        for(const el of card.querySelectorAll('button:enabled')){
-          if(!visible(el)||el.closest(feedback)||!el.innerText.trim()||
-            /^(?:next|previous|submit|save|clear|mark|report|skip|exit|finish|review|back)/i.test(el.innerText.trim()))continue;
-          const parent=el.parentElement;
-          if(!groups.has(parent))groups.set(parent,[]);
-          groups.get(parent).push(el);
-        }
-        const rows=[...groups.values()].filter(g=>g.length>=2&&g.length<=12);
-        if(rows.length===1)options.push(...rows[0]);
-      }
+      topicButtons(card,options);
       const entry=card.querySelector('input:is([type=number],[type=text],:not([type])):enabled,textarea:enabled');
-      const mcq=options.some(el=>el.matches('[role=radio]:not([aria-disabled=true])')||(card.matches('.uns.mx-11.mt-5')&&el.matches('button:enabled'))||el.querySelector('input[type=radio]:enabled'));
+      const mcq=options.some(el=>el.matches('[role=radio]:not([aria-disabled=true]),button:enabled')||el.querySelector('input[type=radio]:enabled'));
+      if(!exam()&&(card.querySelector('.solution,[data-feedback],.correct-answer,[data-correct-answer],[data-correct=true],input:disabled,button:disabled.border-Green,button:disabled.bg-GreenVeryLight')||
+          /correct (?:answer|option|choice|response)|answer key/i.test(card.textContent)||card.dataset.result||card.dataset.status||
+          card.nextElementSibling?.matches('.solution,.explanation,[data-feedback],.rounded-2xl'))){
+        const result=extract(card);
+        if(result?.answer||result?.status&&result.status!=='saved'){
+          items.push(identify(result,card));continue;
+        }
+      }
       if(!mcq&&!visible(entry))continue;
       if([...card.querySelectorAll('.katex')].some(k=>visible(k)&&!k.querySelector('.katex-mathml,.katex-html')?.textContent.trim()))continue;
       const parts=[...card.querySelectorAll(stems+',.responsive-latex-container')].filter(n=>visible(n)&&!n.closest(optionSelector+','+feedback)&&!options.some(el=>el.contains(n))&&!n.querySelector(stems+',.responsive-latex-container'));
@@ -465,7 +524,7 @@
     if(!enabled||!chrome.runtime?.id||document.hidden||(!review()&&!videoPage()&&!topicAttempt()))return;
     const items=topicAttempt()?topicDrafts():videoPage()?videoResults():findCards().map(card=>identify(extract(card),card)).filter(Boolean);
     for(const q of items)if(!q.source)identify(q);
-    if(!items.length){if(notice){notice='';remembered='';display()}return;}
+    if(!items.length){remembered='';if(notice){notice='';display()}return;}
     const signature=JSON.stringify(items);
     if(signature===remembered)return;
     remembered=signature;
@@ -512,7 +571,7 @@
       observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','disabled','checked']});
       inspect();
     }else if(enabled&&(review()||topicAttempt())){
-      observer.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['data-result','data-status','hidden','aria-hidden','class','style','open','inert']});
+      observer.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['data-result','data-status','data-correct','disabled','checked','hidden','aria-hidden','class','style','open','inert']});
       schedule();
     }
     display();
@@ -530,7 +589,7 @@
   },true);
   // Flush before the website replaces the card. No tab or focus changes.
   function flushAttempt(){
-    if(enabled&&topicAttempt()&&chrome.runtime?.id)inspect();
+    if(enabled&&(topicAttempt()||review())&&chrome.runtime?.id)inspect();
   }
   document.addEventListener('click',flushAttempt,true);
 

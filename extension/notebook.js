@@ -8,15 +8,31 @@
     const choices=Array.isArray(e.choices)?e.choices.slice(0,12).map(v=>clean(v,1500)).filter(Boolean):[];
     // The same stem can be used for several sets. Compare on a copy, since
     // positional answers (e.g. option B) must stay with their displayed order.
-    const variants=Object.values(book).filter(r=>r.prompt===prompt);
+    const topicCapture=e.auto&&e.source==='topic';
+    const topicReview=topicCapture&&!!clean(e.answer,4000);
+    const canonical=t=>t.normalize('NFC').replace(/[\u200b\ufeff]/g,'').replace(/−/g,'-')
+      .replace(/\s*([=+^*/()<>×÷·])\s*/g,'$1').replace(/\s+([,?.])/g,'$1').trim();
+    const records=Object.values(book);
+    let variants=records.filter(r=>r.prompt===prompt);
+    if(topicCapture&&!variants.length&&records.length){
+      const stem=canonical(prompt);
+      variants=records.filter(r=>r.source==='topic'&&canonical(r.prompt)===stem);
+    }
     const key=JSON.stringify([...choices].sort());
     const match=variants.find(r=>r.id!==e.id&&JSON.stringify([...(r.choices||[])].sort())===key);
+    let near;
+    if(topicCapture&&!match&&choices.length){
+      const signature=rows=>JSON.stringify(rows.map(canonical).sort());
+      const sig=signature(choices);
+      const matches=variants.filter(r=>r.source==='topic'&&signature(r.choices||[])===sig);
+      if(matches.length===1)near=matches[0];
+    }
     let prev;
     if(e.id){
       if(!Object.hasOwn(book,e.id))throw Error('Question no longer exists.');
       if(match)throw Error('That question already exists.');
       prev=book[e.id];
-    }else if(match)prev=match;
+    }else if(match||near)prev=match||near;
     else if(variants.length===1&&(!choices.length||!variants[0].choices?.length)){
       // Upgrade a draft or a legacy prompt-only capture in place.
       prev=variants[0];
@@ -26,7 +42,11 @@
     }
     // A stem often appears before its options on client-side navigation.
     // Do not attach an answer to an option set we have not seen yet.
-    if(e.auto && !choices.length && prev?.choices?.length)return null;
+    if(e.auto&&!choices.length&&prev?.choices?.length){
+      if(!topicReview||prev.source!=='topic'||variants.length!==1)return null;
+      // An index without the review's option order is not a verified choice.
+      if(/^Option \d+$/i.test(e.answer))return null;
+    }
     if(!e.auto&&!e.id&&prev?.corrected)throw Error('This question has a correction. Use Edit to change it.');
     const id=prev?.id||crypto.randomUUID();
     const level=Number(e.level);
@@ -43,6 +63,7 @@
     updated.subject=['quants','va','other'].includes(origin.subject)?origin.subject:prev?.subject||subjectOf(e);
     if(prev?.completed&&!e.id)updated.level=prev.level||updated.level;
     if(prev&&!e.id){
+      if(topicCapture)updated.prompt=prev.prompt;
       if(!graded&&prev.completed)updated.status=prev.status;
       if(e.auto&&status==='saved'&&prev.status==='skipped')updated.status='skipped';
       if(!choices.length)updated.choices=prev.choices;
@@ -67,6 +88,10 @@
             if(!prev.choices.length)prev.choices=updated.choices;
             if(!prev.level)prev.level=updated.level;
             if(prev.topic==='Unsorted')prev.topic=updated.topic;
+          }
+          if(!prev.answer&&topicReview){
+            prev.answer=updated.answer;
+            if(choices.length)prev.choices=choices;
           }
           if(explanation&&!prev.explanation)prev.explanation=explanation;
           return prev;

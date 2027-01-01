@@ -143,7 +143,8 @@ function card(q,onRated){
     article.append(choices);
   }
   const actions=node('div','','flex actions');
-  const reveal=button('Reveal answer',()=>{
+  const pendingKey=!q.answer&&ABNotebook.sourceOf(q)==='topic';
+  const reveal=button(pendingKey?'How to get the answer':'Reveal answer',()=>{
     // Match exact answer text or a position saved by the review extractor.
     // A bare number can be an answer in its own right.
     const key=(q.answer||'').trim();
@@ -158,7 +159,11 @@ function card(q,onRated){
       });
     }
     const box=node('div','','answer');
-    box.append(node('b','Correct answer'),typeset(node('p','','answerValue'),q.answer||(onRated?'No answer saved. Edit this question in the notebook to add one.':'No answer saved. Use Edit to add one.')));
+    if(pendingKey){
+      box.append(node('b','Awaiting the answer key'),node('p','After submitting, open this question in AfterBoards → Practice → Review Tests. OrangeBuddy can add the answer when the key appears. With auto-save off, click Save question on the review.'));
+    }else{
+      box.append(node('b',key?'Correct answer':'Answer unavailable'),typeset(node('p','','answerValue'),q.answer||'Open the graded review or use Edit to add the answer.'));
+    }
     if(q.explanation)box.append(node('b','Explanation'),explanation(q));
     if(q.notes)box.append(node('b','Your notes'),typeset(node('p'),q.notes));
     const row=node('div','','flex');
