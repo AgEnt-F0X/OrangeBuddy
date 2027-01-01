@@ -4,8 +4,25 @@
 *{box-sizing:border-box}body{font:500 17px/1.6 Man,system-ui;color:#29201a;background:#fff9ef;margin:auto;width:min(1120px,91%)}header,nav,footer,.row{display:flex;align-items:center;gap:22px;flex-wrap:wrap}header,footer{padding:24px 0;justify-content:space-between;border-bottom:1px solid #dfd6c8}b,strong,h1,h2,h3,button{font-weight:800}header b{display:flex;align-items:center;gap:10px;font-size:23px;letter-spacing:-1px}a{color:inherit;text-underline-offset:4px}nav a{text-decoration:none;font-size:15px}nav a:hover{text-decoration:underline}section{padding:54px 0}#hero{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:6%}h1,h2{line-height:1.05;font-size:clamp(48px,6.1vw,85px);letter-spacing:-.067em;margin:24px 0}h2{font-size:clamp(36px,4vw,55px)}em{font:italic 1.06em Georgia;letter-spacing:-.06em;color:#b33b0a}p{max-width:540px;color:#605249}small,.label{font-size:14px}.label{color:#a14011;letter-spacing:.11em;font-weight:800}figure{margin:0;background:repeating-radial-gradient(circle at 60% 70%,transparent 0 48px,#fff5 49px 50px),linear-gradient(145deg,#ffdb96,#ff873d);border-radius:36px;text-align:center;padding:36px 0;overflow:hidden}figure img{display:block;width:min(64%,285px);border-radius:18px;margin:auto;transform:rotate(4deg);box-shadow:0 20px 40px #56230055}button,.cta{font:800 16px Man,system-ui;cursor:pointer;padding:13px 19px;border:1px solid #d5cabb;border-radius:13px;color:inherit;background:transparent;text-decoration:none}.cta{background:#ff933e;color:#2d1708;border:none;display:inline-block;margin:18px 0 10px;padding:18px 26px}.cta:hover{background:#ffaf65}button[aria-pressed=true]{background:#29201a;color:white}.row{gap:8px}#install,footer,#privacy{border-top:1px solid #dfd6c8}#install{padding-top:30px}ol{list-style:none;counter-reset:num;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:15px}li{background:#f6eddf;border-radius:20px;padding:24px;counter-increment:num;min-width:0}li:before{content:'0' counter(num);font:800 15px Man;color:#a14011}li b{display:block;margin:10px 0;font-size:21px}code{display:block;font-size:15px;overflow-wrap:anywhere;margin:12px 0}#privacy p{max-width:840px}footer{font-size:14px}#copy{font-size:14px;padding:8px 12px}summary{cursor:pointer} @media(max-width:800px){#hero,ol{grid-template-columns:1fr}#hero{gap:32px}figure img{width:205px}section{padding:32px 0}header{gap:10px}nav{gap:14px}button{padding:11px}h1{font-size:clamp(43px,10vw,68px)}}
 [hidden]{display:none!important}#status{padding:22px 0}
 #chrome-video{margin:28px 0;scroll-margin-top:18px}#chrome-video h3{font-size:22px;margin:0 0 12px;letter-spacing:-.03em}#chrome-video small{color:#805139;font-weight:500;white-space:nowrap}#chrome-video video{display:block;width:100%;max-height:73vh;aspect-ratio:16/9;background:#171717;border-radius:16px}
+</style><style>
+header nav{flex-wrap:wrap}
+#features{scroll-margin-top:25px}
+#features .jump{display:flex;gap:8px 18px;flex-wrap:wrap;margin:24px 0 42px}
+#features a{color:#943309;text-underline-offset:4px}
+#features article{display:grid;grid-template-columns:1fr 1fr;gap:5%;padding:40px 0;border-top:1px solid #dfd4c4;align-items:start;scroll-margin-top:12px}
+#features h3{font-size:clamp(25px,3vw,36px);letter-spacing:-.04em;line-height:1.14;margin:12px 0}
+#features p{line-height:1.65;margin:12px 0}
+#features details{margin-top:20px;font-size:15px}
+#features summary{color:#943309;font-weight:bold;cursor:pointer;padding:10px 0}
+#features .shots{display:grid;gap:12px;align-items:center;justify-items:center;background:#f2eada;padding:16px;border-radius:20px}
+#features .shots a{display:block;cursor:zoom-in}
+#features .shots img{display:block;max-width:100%;width:auto;height:auto;max-height:380px;border-radius:10px}
+#features .pair{grid-template-columns:1fr 1fr}
+#features .pair a:last-child{grid-column:1/-1}
+#features .shots a:only-child img{max-height:440px}
+@media(max-width:800px){#features article{grid-template-columns:100%;gap:20px;padding:28px 0}header{flex-wrap:wrap}}
 </style></head><body>
-<header><b><img src="OrangeBuddy.png" width="42" alt="">OrangeBuddy</b><nav><a href="demo.html">Demo video</a><a href="https://github.com/AgEnt-F0X/OrangeBuddy">GitHub ↗</a><a href="#install">Install</a><a href="#privacy">Privacy</a><a href="https://github.com/AgEnt-F0X/OrangeBuddy/issues">Report a bug ↗</a></nav></header>
+<header><b><img src="OrangeBuddy.png" width="42" alt="">OrangeBuddy</b><nav><a href="demo.html">Demo video</a><a href="https://github.com/AgEnt-F0X/OrangeBuddy">GitHub ↗</a><a href="#install">Install</a><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="https://github.com/AgEnt-F0X/OrangeBuddy/issues">Report a bug ↗</a></nav></header>
 <main><section id="hero"><div><div class="label">AFTERBOARDS &nbsp; / &nbsp; DESKTOP &nbsp; / &nbsp; V1</div><h1>Missed a question?<br><em>Try it again.</em></h1>
 <p>Save questions as you study on AfterBoards. Revisit mistakes by topic and level, start a timed session and see how much time you spend on Quants and VA.</p>
 <a class="cta" download href="https://github.com/AgEnt-F0X/OrangeBuddy/releases/download/v1.0.0/OrangeBuddy-V1-Chromium.zip">↓ &nbsp; Download OrangeBuddy</a><br><small>Chrome, Edge, Brave &amp; Vivaldi · ZIP · 92 KB · v1.0.0</small><p><a href="#install">See installation steps ↓</a> · <a href="https://addons.mozilla.org/firefox/addon/orangebuddy/">Firefox (pending review)</a></p></div>
@@ -18,6 +35,165 @@
 <ol><li><b>Extract the ZIP</b><a download href="https://github.com/AgEnt-F0X/OrangeBuddy/releases/download/v1.0.0/OrangeBuddy-V1-Chromium.zip">Download the extension</a> and extract it to a permanent folder. Keep the folder in place after installation.</li>
 <li><b>Open Extensions</b>Paste this address into your browser’s address bar and turn on Developer mode.<code id="addr">chrome://extensions/</code><button id="copy">Copy address</button></li>
 <li><b>Load unpacked</b>Click <strong>Load unpacked</strong> and select the extracted folder containing <strong>manifest.json</strong>. Refresh <a href="https://www.afterboards.in/">AfterBoards</a> and look for the orange.</li></ol>
+</section>
+<section id="features"><div class="label">FEATURE GUIDE</div><h2>Using OrangeBuddy</h2><p>Follow a study session from the first question to your next review. Screenshots use sample data. Select any image to enlarge it.</p><div class="jump">
+<a href="#guide-0">Controls</a>
+<a href="#guide-1">Study time</a>
+<a href="#guide-2">Sessions</a>
+<a href="#guide-3">Counts</a>
+<a href="#guide-4">Capture</a>
+<a href="#guide-5">Review</a>
+<a href="#guide-6">Backups</a>
+<a href="#guide-7">Appearance</a>
+<a href="#guide-8">Answers</a>
+<a href="#guide-9">Daily RC</a>
+<a href="#guide-10">Leaderboard</a>
+<a href="#guide-11">Video</a>
+</div>
+<article id="guide-0"><div><div class="label">01 / CONTROLS</div><h3>Choose what stays on screen</h3><p>Keep the orange and timer visible, show the time on hover, leave just the orange or hide Buddy. You can keep tracking in any of these modes. Click outside the panel to close it.</p>
+<details><summary>Every switch explained</summary>
+<p><strong>Open the toolbar icon for quick changes. Start a session while an AfterBoards tab is active.</strong> — Click the orange on a study page. Click outside the panel or use its close button to dismiss it.</p>
+<p><strong>Notebook</strong> opens the question library. <strong>Settings</strong> opens the same full page in a new tab with configuration expanded. Choose <strong>Done</strong> to collapse settings and keep the library open.</p>
+<p><strong>Extension</strong> — Switches the extension’s enhancements and tracking on or off. Keeps stored records.</p>
+<p><strong>Dark mode</strong> — Follow the site setting, request dark mode, or request light mode in this browser. This does not edit your AfterBoards account preference.</p>
+<p><strong>OrangeBuddy</strong> — Hide or restore the floating control. Tracking has a separate switch.</p>
+<p><strong>Show</strong> — Keep orange and time visible, show the orange alone or reveal time on hover.</p>
+<p><strong>Enhance AfterBoards dark colours</strong> — Adjust the native dark palette independently of the mode choice.</p>
+<p><strong>Track study time</strong> — Pause or resume tracking. The expanded Buddy also has a Pause control.</p>
+<p><strong>Show completed count on Buddy</strong> — Hide the question total on the dock without deleting records.</p>
+<p><strong>Auto-save questions</strong> — Enable recognition on supported screens. You can still save a question explicitly with auto-save off.</p>
+</details>
+</div>
+<div class="shots pair">
+<a href="images/popup.png"><img loading="lazy" width="378" height="870" src="images/popup.png" alt="OrangeBuddy Controls — popup"></a>
+<a href="images/buddy.png"><img loading="lazy" width="366" height="661" src="images/buddy.png" alt="OrangeBuddy Controls — buddy"></a>
+<a href="images/settings.png"><img loading="lazy" width="859" height="432" src="images/settings.png" alt="OrangeBuddy Controls — settings"></a>
+</div>
+</article>
+<article id="guide-1"><div><div class="label">02 / STUDY TIME</div><h3>See where your time went</h3><p>Compare Quants and VA, then see how much time went into videos, reading and practice. Buddy separates idle time after two minutes without input. A playing lesson can still count.</p>
+<details><summary>Focus, playback and idle time</summary>
+<p>The dock shows the day total. Its minus button minimizes the timer. Expand it to see two ways of grouping the same study time.</p>
+<p><strong>Subject</strong> splits time into Quants, verbal ability and Other. Use <strong>Count this page as</strong> to correct a classification.</p>
+<p><strong>Activity</strong> separates practice, reading and videos. You can override this classification independently.</p>
+<p><strong>Attention</strong> depends on a visible, focused tab. Ordinary browsing is excluded. After two minutes without input, time can move to idle. Recognized playback can keep a lesson active while you watch.</p>
+<p><strong>Playback</strong> depends on signals from the embedded player. Waiting, seeking, stopping and pausing affect credit. If video time is missing, check the player permission and tab focus.</p>
+<p><strong>Daily totals</strong> are grouped by the browser’s local date. The worker splits samples at midnight and guards against overlapping intervals. Very long or stale samples can be discarded.</p>
+<p>A ten-minute algebra video can contribute ten minutes to Quants and ten minutes to Videos while adding only ten minutes to total study. Idle is separate. Estimates depend on page recognition and browser events.</p>
+</details>
+</div>
+<div class="shots">
+<a href="images/dock.png"><img loading="lazy" width="177" height="52" src="images/dock.png" alt="OrangeBuddy Study time — dock"></a>
+</div>
+</article>
+<article id="guide-2"><div><div class="label">03 / SESSIONS</div><h3>Start a fresh timer</h3><p>Name a session for a chapter or a timed drill. Its clock and question count start at zero while your daily totals keep running. Browse previous sessions in Settings.</p>
+<details><summary>Starting, stopping and finding sessions</summary>
+<p>1. Open Buddy or the pinned popup above an AfterBoards tab. Give the session a name, or accept the numbered default. Choose <strong>Start session</strong>.</p>
+<p>2. The session starts at zero. Its credited time follows study tracking in that tab. The daily totals remain independent.</p>
+<p>3. Stop the session manually or close the tab. A page refresh in the same tab preserves the running session. Closing the browser leaves the last local checkpoint.</p>
+<p>4. Use <strong>Settings → Study sessions</strong> to select a name and timestamp. The selection resets previous library filters. Add filters such as <strong>Wrong</strong> or <strong>Video practice</strong> to narrow the set.</p>
+<p>The browser keeps the latest <strong>100 session starts</strong>. Session records reference question IDs. Deleting a card can leave a historical count with fewer visible questions. Existing credits from earlier sessions, old reviews, imports and notebook retries do not grant fresh session credit. Earlier versions discarded completed session history, so those sessions cannot be reconstructed.</p>
+<p>Use <strong>All sessions</strong> or <strong>Reset</strong> to leave the selected session. Session time is an active-study estimate, so it can be shorter than the wall-clock interval.</p>
+</details>
+</div>
+<div class="shots">
+<a href="images/session.png"><img loading="lazy" width="859" height="89" src="images/session.png" alt="OrangeBuddy Sessions — session"></a>
+</div>
+</article>
+<article id="guide-3"><div><div class="label">04 / COUNTS</div><h3>Break down your questions</h3><p>Open a count to see the questions behind it. Compare Topic Test levels, mocks, sectionals, video practice and Daily RC across subjects.</p>
+<details><summary>What counts as completed</summary>
+<p>Click <strong>completed today</strong> to open the daily summary. Choose a nonzero cell to open the matching questions. The table groups distinct credits by Quants, VA and Other as available. Topic Test levels use Roman numerals. Other sources include video practice, mocks, sectionals and Daily RC. Columns and rows depend on the data present.</p>
+<p>A saved draft is a card. A credit requires a graded or answered record. Skips do not earn credit. Recognized review dates can place a result on an earlier day. Without a reliable date, the first recorded grade supplies the day. Reopening a matched question should not count it twice. Removing a card preserves its prior credit.</p>
+</details>
+</div>
+<div class="shots">
+<a href="images/today.png"><img loading="lazy" width="651" height="534" src="images/today.png" alt="OrangeBuddy Counts — today"></a>
+</div>
+</article>
+<article id="guide-4"><div><div class="label">05 / CAPTURE</div><h3>Save questions as you practise</h3><p>Buddy can save a draft during a test and add the result when you open the review. Use Save question for the current screen or add a question by hand.</p>
+<details><summary>Supported pages and capture limits</summary>
+<p><strong>Topic Test attempt</strong> — Recognized visible questions can become drafts with topic and level. Open the review to attach results.</p>
+<p><strong>Mock or sectional</strong> — Supported attempts and reviews can save questions. Check the subject when switching between sections.</p>
+<p><strong>Video practice</strong> — Graded questions can save automatically. An ungraded selection alone is insufficient.</p>
+<p><strong>Daily RC</strong> — Review capture keeps the question and recognized choices. The original passage stays on AfterBoards.</p>
+<p><strong>Other pages</strong> — Try <strong>Save question</strong>, highlight relevant text or use <strong>Add question</strong> in the notebook.</p>
+<p><strong>Save question</strong> tries to read the current visible question. Check the populated fields before relying on the result. The extension does not fetch a hidden test bank. Site changes, image-only questions, complex formulae and missing review labels can limit extraction.</p>
+<p>Use <strong>Edit</strong> to correct the prompt, topic, level, result, subject, source, choices, answer or notes. Put each choice on its own line. <strong>Delete</strong> asks for confirmation. Repeated captures try to match existing records and preserve manual corrections.</p>
+</details>
+</div>
+<div class="shots">
+<a href="images/editor.png"><img loading="lazy" width="591" height="756" src="images/editor.png" alt="OrangeBuddy Capture — editor"></a>
+</div>
+</article>
+<article id="guide-5"><div><div class="label">06 / REVIEW</div><h3>Come back to mistakes</h3><p>Find a question by topic, level or notes. Try it again before revealing the answer, then mark it Again or Got it to schedule your next review.</p>
+<details><summary>Filters, pinned sets and review intervals</summary>
+<p>Search prompts or notes. Combine status, subject, source, topic, level, session and day filters. Use <strong>Reset</strong> to start over. Cards appear in groups of 25 with <strong>Show more</strong> for longer lists.</p>
+<p><strong>All questions</strong>, <strong>Wrong</strong>, <strong>Due for review</strong> and <strong>Skipped</strong> show different subsets. A mistake without a review date can already be due.</p>
+<p><strong>Retry mistakes</strong> draws up to five wrong questions from the filtered list, prioritizing due items.</p>
+<p><strong>Pin topic &amp; level</strong> restores a saved practice set when you return. Choose levels 1–5 when available. Practice runs draw batches from your saved questions. This cannot lower your official level, stop promotion or supply unseen lower-level questions.</p>
+<p>Try the question before choosing <strong>Reveal answer</strong>. The notebook can display the answer, explanation and private notes. <strong>Hide answer</strong> conceals them again. The formatter recognizes common exponents, fractions, mathematical symbols, numbered steps and explanation headings. The editor retains editable text.</p>
+<p><strong>Again</strong> resets the streak and schedules tomorrow. <strong>Got it</strong> advances the interval through 3, 7, 14 and 30 days, capped at 30. The retry summary counts remembered items and those to revisit. Ratings change the local review schedule independently of the original test result.</p>
+</details>
+</div>
+<div class="shots pair">
+<a href="images/retry.png"><img loading="lazy" width="701" height="346" src="images/retry.png" alt="OrangeBuddy Review — retry"></a>
+<a href="images/solution.png"><img loading="lazy" width="859" height="632" src="images/solution.png" alt="OrangeBuddy Review — solution"></a>
+<a href="images/notebook.png"><img loading="lazy" width="1220" height="884" src="images/notebook.png" alt="OrangeBuddy Review — notebook"></a>
+</div>
+</article>
+<article id="guide-6"><div><div class="label">07 / BACKUPS</div><h3>Take your notebook with you</h3><p>Export a JSON backup before switching browsers or uninstalling. Preview new and duplicate questions before importing into another profile.</p>
+<details><summary>Import limits and what transfers</summary>
+<p>Use <strong>Export notebook</strong> to download a plain JSON file. It contains question records, answers, notes, schedules and the pinned selection. Treat it as private.</p>
+<p><strong>Import notebook</strong> validates the file, shows new and duplicate counts, and waits for confirmation. Existing entries, preferences and the current pin stay in place. The importer accepts schema 1, up to 20 MiB and 15,000 entries. Available browser storage can impose a lower limit.</p>
+<p>Session history, settings and time totals are separate from this backup. Export before moving profiles, uninstalling or switching from an unpacked copy to a store install. <a href=#privacy>Privacy and deletion</a>.</p>
+</details>
+</div>
+<div class="shots"><p><strong>Moving to a new browser?</strong><br>Export from your old notebook, import the file in the new one and check your notes before removing the old extension.</p></div>
+</article>
+<article id="guide-7"><div><div class="label">08 / APPEARANCE</div><h3>Keep the original layout</h3><p>Optional colour enhancements separate charcoal panels, brighten active controls and improve chart labels. Orange highlights actions, blue marks selections and green or red takes priority after grading. The deeper black theme stays dark.</p>
+<details><summary>Palette and older pages</summary>
+<p>The page uses #1b1b1d, the sidebar #171719 and cards #252528. Raised controls use #303033 and #3b3b40. Primary actions use #ff994f with dark lettering. Older video, past paper, analysis and testimonial panels keep readable text on bright fills. Forced colours and protected light controls are left alone.</p>
+</details>
+</div>
+<div class="shots">
+<a href="images/palette.png"><img loading="lazy" width="796" height="180" src="images/palette.png" alt="OrangeBuddy Appearance — palette"></a>
+<a href="images/legacy.png"><img loading="lazy" width="796" height="198" src="images/legacy.png" alt="OrangeBuddy Appearance — legacy"></a>
+</div>
+</article>
+<article id="guide-8"><div><div class="label">09 / ANSWERS</div><h3>Read feedback at a glance</h3><p>Vocabulary options keep a readable number on a navy tile. In graded radio questions, only the selected circle turns green or red. The answer text and row keep their original styling.</p>
+<details><summary>Selection and grading details</summary>
+<p>The selection accent is #80c5ff. Graded checked circles use #50e0a4 for correct and #ff797e for incorrect. Unchecked circles stay neutral. Matching exercises and filled blanks keep the site’s spacing and placement.</p>
+</details>
+</div>
+<div class="shots">
+<a href="images/tile.png"><img loading="lazy" width="796" height="116" src="images/tile.png" alt="OrangeBuddy Answers — tile"></a>
+<a href="images/grades.png"><img loading="lazy" width="796" height="176" src="images/grades.png" alt="OrangeBuddy Answers — grades"></a>
+</div>
+</article>
+<article id="guide-9"><div><div class="label">10 / DAILY RC</div><h3>Spot a genre in the list</h3><p>History is rose, Economy green, Politics violet, Culture teal, Business gold and Science blue. Compact screens use coloured dots. Difficulty labels stay separate.</p>
+<details><summary>All genre labels</summary>
+<p>Technology, Philosophy, Psychology, Environment, Education, Society and Health also have assigned colours. New labels get a consistent fallback colour when the list changes.</p>
+</details>
+</div>
+<div class="shots">
+<a href="images/subjects.png"><img loading="lazy" width="796" height="144" src="images/subjects.png" alt="OrangeBuddy Daily RC — subjects"></a>
+</div>
+</article>
+<article id="guide-10"><div><div class="label">11 / LEADERBOARD</div><h3>Round off the rankings</h3><p>Highlighted rows have matching 10 px corners at both ends and 12 px of space after the last score, in light and dark mode.</p>
+</div>
+<div class="shots">
+<a href="images/leaderboard.png"><img loading="lazy" width="796" height="104" src="images/leaderboard.png" alt="OrangeBuddy Leaderboard — leaderboard"></a>
+</div>
+</article>
+<article id="guide-11"><div><div class="label">12 / VIDEO</div><h3>See more of the lesson</h3><p>The player replaces the broad grey gradient with a compact translucent strip behind the controls. Compare the original player above with the adjusted version below.</p>
+<details><summary>Playback and privacy</summary>
+<p>The player adjustment works independently of the colour enhancement switch. Buddy uses playback signals for study estimates without reading video frames, captions or media URLs.</p>
+</details>
+</div>
+<div class="shots">
+<a href="images/player-before.png"><img loading="lazy" width="700" height="145" src="images/player-before.png" alt="OrangeBuddy Video — player before"></a>
+<a href="images/player.png"><img loading="lazy" width="700" height="145" src="images/player.png" alt="OrangeBuddy Video — player"></a>
+</div>
+</article>
 </section>
 <section id="privacy"><div class="label">PRIVACY</div><h2>Your notebook stays local.</h2><p>OrangeBuddy reads visible questions and results on AfterBoards and uses playback signals from VdoCipher to estimate video time. Recognition can miss images or complex formulas. Review your saved cards.</p><p>Notebook entries, settings and study history stay in this browser profile. Export the notebook before uninstalling. Backups include private notes and exclude study time and session history.</p><a href="https://github.com/AgEnt-F0X/OrangeBuddy/blob/main/PRIVACY.md">Full privacy policy ↗</a></section></main>
 <footer>OrangeBuddy V1 · Independent project, unaffiliated with AfterBoards.<a href="#install">Installation guide ↑</a></footer>
