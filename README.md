@@ -18,6 +18,8 @@
 
 ### Chrome, Brave, Edge and Vivaldi
 
+[▶ Watch the Chrome installation video (Windows, 51 seconds)](https://agent-f0x.github.io/OrangeBuddy/#chrome-video)
+
 [Download the Chromium ZIP](https://github.com/AgEnt-F0X/OrangeBuddy/releases/download/v1.0.0/OrangeBuddy-V1-Chromium.zip) and extract it to a permanent folder.
 
 1. Open `chrome://extensions`, `brave://extensions`, `edge://extensions` or `vivaldi://extensions`.
