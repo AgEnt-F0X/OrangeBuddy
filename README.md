@@ -20,7 +20,7 @@
 
 ## Install
 
-[Installation website](https://agent-f0x.github.io/OrangeBuddy-install/) · [Firefox listing — awaiting review](https://addons.mozilla.org/firefox/addon/orangebuddy/)
+[Installation website](https://agent-f0x.github.io/OrangeBuddy/) · [Firefox listing — awaiting review](https://addons.mozilla.org/firefox/addon/orangebuddy/)
 
 ### Chrome, Brave, Edge and Vivaldi
 
