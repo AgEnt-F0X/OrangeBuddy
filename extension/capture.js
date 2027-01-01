@@ -520,8 +520,114 @@
     }
     return items;
   }
+  // A Topic Test review renders one solution at a time. Never drive an
+  // attempt, answer an input or press the test's submit/exit controls.
+  const topicRoute=()=>/^\/practice\/(?:topicExam|topic-test)(?:\/(?:attempt|review|results?))?\/?$/i.test(location.pathname);
+  let scanning=false,scanned=false,openedResult=false,revision=0;
+  function gradedFrame(){
+    const cards=[...document.querySelectorAll('.uns.mx-11.mt-5')].filter(visible);
+    if(cards.length!==1)return;
+    const card=cards[0],shell=card.parentElement;
+    const h=card.firstElementChild?.innerText.match(/Question\s*(\d+)\s*\/\s*(\d+)/i);
+    if(!h||card.querySelector('input:enabled,textarea:enabled,[role=radio]:not([aria-disabled=true])'))return;
+    const current=Number(h[1]),size=Number(h[2]);
+    if(size<2||size>30||current<1||current>size)return;
+    const solution=[...card.querySelectorAll('.rounded-2xl,.solution,[data-feedback]')].find(el=>
+      visible(el)&&/^(?:[✅❌✔✓✘]\uFE0F?\s*)?correct\s+(?:option|answer|choice)\s*[:\-]/i.test(el.innerText.trim()));
+    if(!solution)return;
+    const buttons=[...shell.querySelectorAll('button')].filter(el=>!card.contains(el)&&visible(el)&&/^\d+$/.test(el.innerText.trim()));
+    if(buttons.length!==size||buttons.some((el,i)=>el.form||el.parentElement!==buttons[0].parentElement||+el.innerText!==i+1))return;
+    if(!/\/review\/?$/i.test(location.pathname)&&!buttons.every(el=>/\bbg-(?:red|green|emerald)-\d+|\bbg-EB\b/.test(el.className)))return;
+    return {current,size,card,buttons};
+  }
+  function openGradedResult(){
+    if(openedResult||/\/review\/?$/i.test(location.pathname)||document.querySelector('.uns.mx-11.mt-5 input:enabled'))return;
+    const actions=[...document.querySelectorAll('main button, [role=dialog] button')].filter(el=>
+      visible(el)&&!el.disabled&&!el.form&&/^(?:review(?: test| exam| answers| solutions)?|view (?:solutions|answers|review))$/i.test(el.innerText.trim()));
+    if(actions.length!==1)return;
+    const area=actions[0].closest('[role=dialog],main');
+    if(!area||area.querySelector('input:enabled,textarea:enabled')||
+      !/\b(?:test (?:completed|submitted)|(?:your )?score\s*[:\d]|you scored|test results)/i.test(area.innerText))return;
+    openedResult=true;
+    actions[0].click();
+  }
+  async function collectReview(first){
+    scanning=scanned=true;
+    const token=revision,start=first.current,size=first.size,items=[];
+    const scroll=[scrollX,scrollY];
+    let interrupted=false;
+    const stop=e=>{if(e.isTrusted)interrupted=true};
+    const events=['pointerdown','keydown','wheel','touchstart'];
+    for(const e of events)window.addEventListener(e,stop,{capture:true,passive:true});
+    const active=()=>!interrupted&&revision===token&&enabled&&chrome.runtime?.id&&!document.hidden&&topicRoute();
+    const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+    async function select(index){
+      if(!active())return;
+      const current=gradedFrame();
+      if(!current||current.size!==size)return;
+      if(current.current!==index){
+        const button=current.buttons[index-1];
+        if(button.disabled)return;
+        button.click();
+      }
+      // Allow both the question heading and the typeset solution to settle.
+      let previous='';
+      for(let n=0;n<24&&active();n++){
+        await delay(n<3?45:90);
+        if(!active())return;
+        const frame=gradedFrame();
+        if(frame?.current!==index||frame.size!==size)continue;
+        const q=extract(frame.card);
+        if(!q?.answer||!q.prompt||items.some(x=>x.prompt===q.prompt&&JSON.stringify(x.choices)===JSON.stringify(q.choices)))continue;
+        const signature=JSON.stringify([q.prompt,q.choices,q.answer,q.explanation]);
+        if(signature===previous&&(q.explanation||n>=7))return identify(q,frame.card);
+        previous=signature;
+      }
+    }
+    try{
+      notice='Saving Topic Test…';display();
+      for(let offset=0;offset<size&&active();offset++){
+        const index=(start-1+offset)%size+1;
+        const q=await select(index);
+        if(!q)break;
+        items.push(q);
+      }
+    }finally{
+      if(active()){
+        const frame=gradedFrame();
+        if(frame?.size===size&&frame.current!==start){
+          frame.buttons[start-1].click();
+          if(active())window.scrollTo(...scroll);
+        }
+      }
+      for(const e of events)window.removeEventListener(e,stop,true);
+      scanning=false;
+      if(revision!==token){schedule();return}
+      if(enabled&&items.length){
+        const result=await send('capture',{items,wholeReview:true});
+        if(revision!==token||!enabled)return;
+        if(result.error)captureError='Review save failed. Reopen the review to retry.';
+        else{
+          captureError='';
+          notice='Topic Test · '+result.answers+'/'+size+' answers · '+result.solutions+' explanations';
+          if(items.length<size)notice+=' · Reopen to retry';
+          remembered=JSON.stringify([items[0]]);
+        }
+      }else if(enabled)notice='Review paused. Reopen to retry.';
+      display();
+    }
+  }
   function inspect(){
-    if(!enabled||!chrome.runtime?.id||document.hidden||(!review()&&!videoPage()&&!topicAttempt()))return;
+    if(!enabled||!chrome.runtime?.id||document.hidden||(!topicRoute()&&!review()&&!videoPage()&&!topicAttempt()))return;
+    if(scanning)return;
+    if(topicRoute()&&!scanned){
+      const frame=gradedFrame();
+      if(frame){
+        collectReview(frame).catch(()=>{captureError='Reopen the review to retry.';display()});
+        return;
+      }
+      openGradedResult();
+    }
     const items=topicAttempt()?topicDrafts():videoPage()?videoResults():findCards().map(card=>identify(extract(card),card)).filter(Boolean);
     for(const q of items)if(!q.source)identify(q);
     if(!items.length){remembered='';if(notice){notice='';display()}return;}
@@ -553,7 +659,7 @@
       }
       return;
     }
-    if(task||document.hidden)return;
+    if(task||document.hidden||scanning)return;
     if(changes.some(r=>!r.target.closest?.('head,script,style,ab-study-buddy')))schedule();
   });
   let today='', selected='', selectedAt=0,selectedNode;
@@ -565,12 +671,13 @@
     if(path===lastPath)return;
     if(topicAttempt()&&path!==lastPath)send('clear-context');
     selected='';
+    revision++;scanned=openedResult=false;
     lastPath=path;notice=remembered='';
     observer.disconnect();clearTimeout(task);task=null;
     if(enabled&&videoPage()){
       observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','disabled','checked']});
       inspect();
-    }else if(enabled&&(review()||topicAttempt())){
+    }else if(enabled&&(review()||topicAttempt()||topicRoute())){
       observer.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['data-result','data-status','data-correct','disabled','checked','hidden','aria-hidden','class','style','open','inert']});
       schedule();
     }
@@ -589,7 +696,7 @@
   },true);
   // Flush before the website replaces the card. No tab or focus changes.
   function flushAttempt(){
-    if(enabled&&(topicAttempt()||review())&&chrome.runtime?.id)inspect();
+    if(!scanning&&enabled&&(topicAttempt()||review())&&chrome.runtime?.id)inspect();
   }
   document.addEventListener('click',flushAttempt,true);
 

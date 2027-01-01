@@ -185,7 +185,7 @@ async function handleNote(m,from,internal){
     await local.set({abBook:{...book,...added},abRemoved});
     return {amount};
   }
-  const newGrades=[];
+  const newGrades=[],reviewCards=new Map();
   const explicit=m.op==='save-visible'&&!internal;
   let savedId;
   if((m.op==='capture'||explicit)&&!internal){
@@ -208,6 +208,7 @@ async function handleNote(m,from,internal){
         savedId=saved.id;
         if(await restoreCredit(saved,abRemoved))continue;
       }
+      if(m.wholeReview&&saved)reviewCards.set(saved.id,saved);
       if(saved?.completed===today&&!previous.has(saved.id)){
         previous.add(saved.id);newGrades.push(saved.id);
       }
@@ -224,6 +225,10 @@ async function handleNote(m,from,internal){
   await local.set({abBook:book,abRemoved});
   if(newGrades.length)await credit(from.tab.id,newGrades);
   if(explicit)return {savedId};
+  if(m.wholeReview){
+    const rows=[...reviewCards.values()];
+    return {answers:rows.filter(q=>q.answer).length,solutions:rows.filter(q=>q.explanation).length};
+  }
 }
 chrome.runtime.onMessage.addListener((m,from,reply)=>{
   if(m?.type!=='ab-notes'||from.id!==chrome.runtime.id)return;

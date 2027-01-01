@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "OrangeBuddy V1",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Track AfterBoards study sessions, review saved questions and enhance native dark mode. Your study data stays in your browser.",
   "permissions": [
     "storage"

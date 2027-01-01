@@ -67,7 +67,7 @@ An ungraded question appears under All questions. A credit requires a graded or 
 
 | Screen | What to expect |
 | --- | --- |
-| Topic Test attempt | Save the visible question with its topic and level in one click. After submitting, open each saved question in Review Tests. With auto-save on, visible answer keys update matching cards. With auto-save off, select Save question on the review. |
+| Topic Test attempt | Save the visible question with its topic and level in one click. With auto-save on, Buddy collects the answers and explanations from the completed test and returns to your question. For older tests, open the test once in Review Tests. Leave the review visible until Buddy finishes. With auto-save off, Save question captures only the current question. |
 | Mock or sectional | Supported attempts and reviews can save questions. Check the subject when switching between sections. |
 | Video practice | Graded questions can save automatically. An ungraded selection alone is insufficient. |
 | Daily RC | Review capture keeps the question and recognized choices. The original passage stays on AfterBoards. |

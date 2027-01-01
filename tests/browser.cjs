@@ -117,6 +117,43 @@ const dir=path.resolve(__dirname,'../extension');
  console.log('PASS visible keys, wrong selection, same-page grading, reordered choices, old cards, numeric answer, notebook reveal');
  await library.close();await showQuestion('');await settings({abBook:{},abPin:null});
  console.log('PASS direct save, no new tab, deduplication, pinned view, reload, live notebook, numeric, auto on/off, empty screen');
+ // The completed Topic Test uses a numbered palette and one mounted card.
+ await visit('/practice/topicExam');
+ await p.evaluate(()=>{
+   const main=document.querySelector('main');
+   window.steps=[];
+   window.draw=(n,review)=>{
+     main.innerHTML='<div><div><div class="palette">'+[1,2,3,4,5].map(k=>'<button class="bg-red-200">'+k+'</button>').join('')+'</div><p>Algebra > Inequalities</p></div>'+
+       '<div class="uns mx-11 mt-5"><div>Question '+n+'/5:</div><div class="mt-3 text-lg">Calculate '+n+' + 10</div>'+
+       '<label><input type="radio" checked '+(review?'disabled':'')+'>0</label><label><input type="radio" '+(review?'disabled':'')+'>'+(n+10)+'</label>'+
+       (review?'<div><div class="rounded-2xl"><div>❌ Correct Option: 2</div><div>Step '+n+' explanation</div></div><button>Report</button></div>':'')+'</div></div>';
+     main.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+       window.steps.push(b.innerText);
+       setTimeout(()=>window.draw(+b.innerText,review),18);
+     });
+   };
+   window.draw(3,false);
+ });
+ await p.waitForTimeout(600);
+ assert.deepEqual(await p.evaluate(()=>window.steps),[]);
+ await p.evaluate(()=>{
+   const main=document.querySelector('main');
+   main.innerHTML='<h3>Test completed</h3><button>Review Test</button>';
+   main.querySelector('button').onclick=()=>{history.pushState({},'','/practice/topicExam/review');window.draw(3,true)};
+ });
+ await check(async()=>/5\/5 answers · 5 explanations/.test(await notice()));
+ await p.waitForTimeout(550);
+ assert.deepEqual(await p.evaluate(()=>window.steps),['4','5','1','2','3']);
+ assert.equal((await cards()).length,5);
+ for(const item of await cards()){
+   const n=+item.prompt.match(/Calculate (\d)/)[1];
+   assert.equal(item.answer,'Option 2 (B): '+(10+n));
+   assert.equal(item.explanation,'Step '+n+' explanation');
+ }
+ await settings({abAuto:false});await p.evaluate(()=>{window.steps=[];window.draw(1,true)});
+ await p.waitForTimeout(500);assert.deepEqual(await p.evaluate(()=>window.steps),[]);
+ await showQuestion('');await settings({abAuto:true,abBook:{}});
+ console.log('PASS no navigation in active attempt, completion, 5 answer keys and explanations, original question restored, auto-save off');
  await visit('/practice/topicExam/review');
  await click('#toggle');await p.waitForTimeout(200);
  await buddy("$('.sessionLine input').value='Algebra'");

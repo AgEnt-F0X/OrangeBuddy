@@ -160,7 +160,7 @@ function card(q,onRated){
     }
     const box=node('div','','answer');
     if(pendingKey){
-      box.append(node('b','Awaiting the answer key'),node('p','After submitting, open this question in AfterBoards → Practice → Review Tests. OrangeBuddy can add the answer when the key appears. With auto-save off, click Save question on the review.'));
+      box.append(node('b','Awaiting the answer key'),node('p','With auto-save on, keep the completed test visible while Buddy collects the answers. For a past test, open its review once in Practice → Review Tests. With auto-save off, click Save question on the graded question.'));
     }else{
       box.append(node('b',key?'Correct answer':'Answer unavailable'),typeset(node('p','','answerValue'),q.answer||'Open the graded review or use Edit to add the answer.'));
     }
