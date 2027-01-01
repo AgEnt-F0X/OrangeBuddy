@@ -4,19 +4,13 @@
   <h1>OrangeBuddy</h1>
   <p>Track a study session on AfterBoards, save the questions you missed and come back to them tomorrow.</p>
   <p><strong>V1</strong> &nbsp; · &nbsp; Manifest V3 &nbsp; · &nbsp; Local storage &nbsp; · &nbsp; Independent extension</p>
-  <p><a href="#install">Install</a> &nbsp; / &nbsp; <a href="docs/GUIDE.md">Feature guide</a> &nbsp; / &nbsp; <a href="docs/VISUALS.md">Visual changes</a> &nbsp; / &nbsp; <a href="CHANGELOG.md">Release notes</a> &nbsp; / &nbsp; <a href="PRIVACY.md">Privacy</a></p>
+  <p><a href="https://agent-f0x.github.io/OrangeBuddy/demo.html">▶ Demo video</a> &nbsp; / &nbsp; <a href="#install">Install</a> &nbsp; / &nbsp; <a href="docs/GUIDE.md">Feature guide</a> &nbsp; / &nbsp; <a href="docs/VISUALS.md">Visual changes</a> &nbsp; / &nbsp; <a href="CHANGELOG.md">Release notes</a> &nbsp; / &nbsp; <a href="PRIVACY.md">Privacy</a></p>
 </div>
 
-[![OrangeBuddy notebook showing filters, session history and a saved algebra mistake](docs/images/notebook.png)](docs/GUIDE.md)
+[![Play the OrangeBuddy demo video](docs/images/demo.jpg)](https://agent-f0x.github.io/OrangeBuddy/demo.html)
 
-*Chromium preview with sample questions. [See all 18 screenshots and examples](docs/GUIDE.md).*
+[View notebook screenshots and feature examples](docs/GUIDE.md)
 <!-- readme-gen:end:intro -->
-
-[![OrangeBuddy V1 narrated demo](docs/images/demo.jpg)](https://github.com/AgEnt-F0X/OrangeBuddy/releases/download/v1.0.0/OrangeBuddy-V1-Alice.mp4)
-
-[Watch the 60-second OrangeBuddy demo with Alice](https://github.com/AgEnt-F0X/OrangeBuddy/releases/download/v1.0.0/OrangeBuddy-V1-Alice.mp4) · [English captions](https://github.com/AgEnt-F0X/OrangeBuddy/releases/download/v1.0.0/OrangeBuddy-V1-Alice.srt)
-
-*Noncommercial demo · Narration generated with [ElevenLabs](https://elevenlabs.io).*
 
 ## Install
 
